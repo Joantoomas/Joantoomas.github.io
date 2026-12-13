@@ -3394,13 +3394,13 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .rm-job { transition: opacity 0.25s; }
 .rm-job.rm-off { opacity: 0.28; }
 .rm-unit[hidden] { display: none; }
-.measure-lead { max-width: 60ch; margin: 12px 0 26px; }
-.measure-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.measure-list li { display: flex; gap: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #17181b; }
-.measure-n { font-size: 12px; color: var(--accent); letter-spacing: 0.06em; padding-top: 4px; }
-.measure-list h3 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.01em; }
-.measure-list p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
-@media (max-width: 760px) { .measure-list { grid-template-columns: minmax(0, 1fr); } }
+.measure-lead { max-width: 34ch; margin: 0; text-align: right; }
+.measure-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.measure-grid .rm-thumb { height: 128px; }
+.measure-grid .rm-utxt { padding: 12px 13px 14px; }
+.measure-grid .rm-utxt b { font-size: 15px; line-height: 1.25; display: block; }
+@media (max-width: 1180px) { .measure-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .measure-grid .rm-thumb { height: 150px; } }
+@media (max-width: 760px) { .measure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .measure-grid .rm-thumb { height: 104px; } .measure-grid .rm-unit { flex: none; } .measure-lead { text-align: left; } }
 .rm-feature .rv-stats { display: none; }
 
 /* ── Nimpo page: the app's night sky behind hero and screens. ── */
@@ -3777,3 +3777,9 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 /* Home career: a job still building shows a live status instead of numbers */
 .rm-status { display: flex; width: fit-content; align-items: center; gap: 9px; margin: 4px 0 18px; padding: 7px 13px; border: 1px solid #ffffff1f; border-radius: 999px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #d4d6dc; }
 .rm-status:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fb27f; box-shadow: 0 0 0 4px #4fb27f33; }
+
+/* Case header: an honest flag for a case that is still being completed */
+.tv-wip { display: flex; flex-wrap: wrap; width: fit-content; align-items: center; gap: 6px 10px; margin: 18px 0 0; padding: 8px 14px; border: 1px dashed #e0b25a66; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.tv-wip b { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #e9c77e; }
+.tv-wip b:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0b25a; box-shadow: 0 0 0 4px #e0b25a26; }
+@media (max-width: 640px) { .tv-wip { border-radius: 14px; } }
