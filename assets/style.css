@@ -3383,7 +3383,6 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .rm-feature .visual.nimpo { aspect-ratio: 16 / 9; min-height: 0; }
 .nm-realvis .rv-desk { position: absolute; left: 6%; top: 10%; width: 70%; height: auto; border-radius: 10px; border: 1px solid #ffffff1f; box-shadow: 0 30px 60px #0009; }
 .nm-realvis .rv-phone { position: absolute; right: 7%; top: 13%; width: 20%; height: auto; border-radius: 16px; border: 1px solid #ffffff2a; box-shadow: 0 30px 60px #000a; transform: rotate(3deg); }
-.rm-filters { margin: 4px 0 6px; }
 .rm-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; }
 .rm-kpi { border: 1px solid #2c2f34; border-radius: 10px; padding: 10px 12px; background: #17181b; margin: 0; }
 .rm-kpi dt { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -3774,3 +3773,7 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .pc-grid .rm-thumb { height: 132px; }
 .pc-grid .rm-utxt b { font-size: 14px; }
 @media (max-width: 900px) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pc-grid .rm-thumb { height: 96px; } .pc-count { text-align: left; } }
+
+/* Home career: a job still building shows a live status instead of numbers */
+.rm-status { display: flex; width: fit-content; align-items: center; gap: 9px; margin: 4px 0 18px; padding: 7px 13px; border: 1px solid #ffffff1f; border-radius: 999px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #d4d6dc; }
+.rm-status:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fb27f; box-shadow: 0 0 0 4px #4fb27f33; }

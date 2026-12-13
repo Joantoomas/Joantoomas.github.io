@@ -1,12 +1,67 @@
 import { search } from "./search.mjs";
 
 const root = new URL("../", import.meta.url);
-// Analytics events; does nothing while the tracker is off or blocked.
+// Analytics events: what gets clicked, which sections get read and how long
+// a visit lasts. Only the site's own labels are sent, nothing about the
+// visitor. Does nothing while the tracker is off or blocked.
 const track = (name, data) => window.umami?.track(name, data);
+const clean = (text, max = 50) => (text || "").replace(/[↗→↑←]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+const page = "/" + location.pathname.slice(root.pathname.length).replace(/index\.html$/, "");
+const pageName = page === "/" ? "Home" : page.replace(/^\/cases\//, "").replace(/\/$/, "").replace(/^./, (c) => c.toUpperCase());
+const zone = (el) => {
+  if (el.closest("header.header")) return "Menu";
+  if (el.closest("footer")) return "Footer";
+  const job = el.closest(".rm-job");
+  if (job) return "Career: " + clean(job.querySelector("h3")?.textContent, 30);
+  const s = el.closest("main section");
+  if (!s) return "Top";
+  if (s.classList.contains("hero")) return "Hero";
+  if (s.classList.contains("contactband")) return "Contact band";
+  return clean(s.getAttribute("aria-label") || s.id || s.querySelector("h1,h2,h3")?.textContent || s.className.split(" ")[0], 40);
+};
 addEventListener("click", (e) => {
-  const link = e.target.closest?.('a[href*="linkedin.com"]');
-  if (link) track("Contact click", { page: location.pathname });
+  const el = e.target.closest?.("a, button");
+  if (!el) return;
+  const what = clean(el.getAttribute("aria-label") || el.textContent) || "(image)";
+  const where = zone(el);
+  let to = "";
+  if (el.href) {
+    const url = new URL(el.href);
+    to = url.origin === location.origin ? "/" + url.pathname.slice(root.pathname.length) + url.hash : url.hostname;
+  }
+  track("Click", { page: pageName, where, what, to, path: `${pageName} › ${where} › ${what}` });
+  if (el.matches('a[href*="linkedin.com"]')) track("Contact click", { page: pageName, where });
 });
+addEventListener("input", (e) => {
+  const tool = e.target.closest?.("[data-model], [data-prio], form");
+  if (!tool || tool.dataset.tracked || e.target.type !== "range") return;
+  tool.dataset.tracked = "1";
+  track("Click", { page: pageName, where: zone(tool), what: "Moved a slider", to: "", path: `${pageName} › ${zone(tool)} › Moved a slider` });
+});
+// Time is counted only while the tab is visible. A section counts as being
+// read while it crosses the middle of the screen.
+{
+  const zones = [...document.querySelectorAll("main section, main .rm-job")].filter((el) => !el.querySelector("section, .rm-job"));
+  const current = new Set();
+  const seconds = new Map();
+  if ("IntersectionObserver" in window) {
+    const watch = new IntersectionObserver((entries) => entries.forEach((en) => current[en.isIntersecting ? "add" : "delete"](en.target)), { rootMargin: "-40% 0px -40% 0px" });
+    zones.forEach((el) => watch.observe(el));
+  }
+  const stays = { 10: "10 s", 30: "30 s", 60: "1 min", 180: "3 min", 300: "5 min" };
+  const reads = { 5: "Seen (5 s)", 30: "Read (30 s)" };
+  let total = 0;
+  setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    total += 1;
+    if (stays[total]) track("Stayed", { page: pageName, time: stays[total], path: `${pageName} › ${stays[total]}` });
+    for (const el of current) {
+      const t = (seconds.get(el) || 0) + 1;
+      seconds.set(el, t);
+      if (reads[t]) track("Section", { page: pageName, section: zone(el), depth: reads[t], path: `${pageName} › ${zone(el)} › ${reads[t]}` });
+    }
+  }, 1000);
+}
 const legacy = location.hash.slice(1);
 if (
   location.pathname === root.pathname ||
@@ -26,25 +81,6 @@ for (const button of document.querySelectorAll("[data-filter]")) {
     });
     document.querySelectorAll("[data-category]").forEach((item) => {
       item.hidden = type !== "All" && item.dataset.category !== type;
-    });
-  };
-}
-// Home roadmap: filter units of work by tag; jobs with no match fade back.
-for (const button of document.querySelectorAll("[data-rmf]")) {
-  button.onclick = () => {
-    const tag = button.dataset.rmf;
-    document.querySelectorAll("[data-rmf]").forEach((item) => {
-      item.classList.toggle("active", item === button);
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    document.querySelectorAll(".rm-job").forEach((job) => {
-      let hits = 0;
-      job.querySelectorAll(".rm-unit").forEach((u) => {
-        const on = tag === "All" || u.dataset.tags.split(" ").includes(tag);
-        u.hidden = !on;
-        hits += on;
-      });
-      job.classList.toggle("rm-off", tag !== "All" && !hits);
     });
   };
 }
