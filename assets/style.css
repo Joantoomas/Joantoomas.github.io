@@ -3033,7 +3033,13 @@ input:focus-visible {
 .nw-loop b{font-size:16px}
 .nw-loop p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
 .nw-loop>i{align-self:center;font-style:normal;color:#607494}
-.nw-time{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
+.nw-shots{display:grid;grid-template-columns:4fr 3fr;gap:14px;margin:26px 0 30px}
+.nw-shots figure{margin:0;min-width:0}
+.nw-shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.nw-shots figcaption{color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px;max-width:56ch}
+.nw-shots figcaption b{display:block;color:var(--accent);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:3px}
+@media (max-width:760px){.nw-shots{grid-template-columns:1fr;gap:22px}}
+.nw-time{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative}
 .nw-time::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px solid #607494}
 .nw-time li{position:relative;padding-top:22px}
 .nw-time li::before{content:"";position:absolute;top:2px;left:0;width:11px;height:11px;border-radius:50%;background:#293549;border:1px solid var(--accent)}
@@ -3783,3 +3789,8 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .tv-wip b { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #e9c77e; }
 .tv-wip b:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0b25a; box-shadow: 0 0 0 4px #e0b25a26; }
 @media (max-width: 640px) { .tv-wip { border-radius: 14px; } }
+
+.visual.nuwe.hasreal { background: #120d14; }
+.nw-realvis img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+.nm-notion { display: block; }
+.nm-notion img { background: #191919; }
