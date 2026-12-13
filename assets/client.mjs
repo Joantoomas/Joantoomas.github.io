@@ -1,6 +1,23 @@
 import { search } from "./search.mjs";
 
 const root = new URL("../", import.meta.url);
+// Owner switch: opening any page with ?notrack stops this browser from being
+// counted (Umami reads the flag before sending anything); ?track undoes it.
+{
+  const q = new URLSearchParams(location.search);
+  if (q.has("notrack") || q.has("track")) {
+    const off = q.has("notrack");
+    try {
+      if (off) localStorage.setItem("umami.disabled", "1");
+      else localStorage.removeItem("umami.disabled");
+    } catch {}
+    history.replaceState(null, "", location.pathname + location.hash);
+    const note = Object.assign(document.createElement("div"), { textContent: off ? "This browser is no longer counted in the analytics." : "This browser is counted in the analytics again." });
+    note.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#f4f3ef;color:#121315;padding:10px 16px;border-radius:999px;font-size:13px";
+    document.body.append(note);
+    setTimeout(() => note.remove(), 5000);
+  }
+}
 // Analytics events: what gets clicked, which sections get read and how long
 // a visit lasts. Only the site's own labels are sent, nothing about the
 // visitor. Does nothing while the tracker is off or blocked.
