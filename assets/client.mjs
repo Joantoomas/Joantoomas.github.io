@@ -1,6 +1,12 @@
 import { search } from "./search.mjs";
 
 const root = new URL("../", import.meta.url);
+// Analytics events; does nothing while the tracker is off or blocked.
+const track = (name, data) => window.umami?.track(name, data);
+addEventListener("click", (e) => {
+  const link = e.target.closest?.('a[href*="linkedin.com"]');
+  if (link) track("Contact click", { page: location.pathname });
+});
 const legacy = location.hash.slice(1);
 if (
   location.pathname === root.pathname ||
@@ -135,6 +141,7 @@ if (form) {
   form.onsubmit = (event) => {
     event.preventDefault();
     run();
+    track("Search", { query: input.value.trim().slice(0, 80), from: "typed" });
     more(false);
   };
   document.querySelectorAll("[data-question]").forEach(
@@ -142,6 +149,7 @@ if (form) {
       (button.onclick = () => {
         input.value = button.textContent.replace(/ ↗$/, "");
         run();
+        track("Search", { query: input.value, from: "suggestion" });
         more(false);
       }),
   );
