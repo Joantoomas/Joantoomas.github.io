@@ -1,0 +1,296 @@
+import { search } from "./search.mjs";
+
+const root = new URL("../", import.meta.url);
+const legacy = location.hash.slice(1);
+if (
+  location.pathname === root.pathname ||
+  location.pathname === root.pathname + "index.html"
+) {
+  if (/^(work|ai|personal|agents|about)$/.test(legacy))
+    location.replace(new URL(legacy + "/", root));
+  if (/^case\/[a-z0-9-]+$/.test(legacy))
+    location.replace(new URL("cases/" + legacy.slice(5) + "/", root));
+}
+for (const button of document.querySelectorAll("[data-filter]")) {
+  button.onclick = () => {
+    const type = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll("[data-category]").forEach((item) => {
+      item.hidden = type !== "All" && item.dataset.category !== type;
+    });
+  };
+}
+// Home roadmap: filter units of work by tag; jobs with no match fade back.
+for (const button of document.querySelectorAll("[data-rmf]")) {
+  button.onclick = () => {
+    const tag = button.dataset.rmf;
+    document.querySelectorAll("[data-rmf]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll(".rm-job").forEach((job) => {
+      let hits = 0;
+      job.querySelectorAll(".rm-unit").forEach((u) => {
+        const on = tag === "All" || u.dataset.tags.split(" ").includes(tag);
+        u.hidden = !on;
+        hits += on;
+      });
+      job.classList.toggle("rm-off", tag !== "All" && !hits);
+    });
+  };
+}
+// My work: filter the grid of pieces by skill.
+for (const button of document.querySelectorAll("[data-pcf]")) {
+  button.onclick = () => {
+    const tag = button.dataset.pcf;
+    document.querySelectorAll("[data-pcf]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll(".pc-grid .rm-unit").forEach((u) => {
+      u.hidden = tag !== "All" && !u.dataset.tags.split(" ").includes(tag);
+    });
+  };
+}
+const copy = document.querySelector("#copy");
+if (copy)
+  copy.onclick = async () => {
+    const text = document.querySelector("#json");
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      copy.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "Selected for copying";
+    }
+  };
+const form = document.querySelector("#askform");
+if (form) {
+  const input = document.querySelector("#askquery"),
+    output = document.querySelector("#askanswer");
+  const index = JSON.parse(document.querySelector("#search-data").textContent);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const run = () => {
+    const { entries, cases } = search(input.value, index);
+    const panel = el("div", "answer");
+    const close = el("button", "answerclose", "Close ✕");
+    close.type = "button";
+    close.onclick = () => { output.replaceChildren(); input.focus(); };
+    panel.append(close);
+    if (!entries.length && !cases.length) {
+      panel.append(
+        el("h3", "", "No supported answer"),
+        "Try a company, a capability or a question like “a difficult decision”.",
+      );
+      output.replaceChildren(panel);
+      return;
+    }
+    panel.append(el("h3", "", "From the portfolio"));
+    const list = el("div", "hits");
+    for (const entry of entries) {
+      const link = el("a", "hit");
+      link.href = entry.url.replace(/^https:\/\/[^/]+\/(?:portfolio\/)?/, root.href);
+      link.append(
+        el("span", "hitkind", entry.kind + " · " + entry.company),
+        el("strong", "", entry.title),
+        el("p", "", entry.text.length > 230 ? entry.text.slice(0, 228).replace(/\s\S*$/, "") + "…" : entry.text),
+      );
+      list.append(link);
+    }
+    panel.append(list);
+    if (cases.length) {
+      const related = el("div", "hitcases");
+      related.append(el("span", "", "Case studies"));
+      for (const item of cases) {
+        const link = el("a", "", item.name + " ↗");
+        link.href = new URL("cases/" + item.id + "/", root);
+        related.append(link);
+      }
+      panel.append(related);
+    }
+    output.replaceChildren(panel);
+  };
+  // Suggestions stay out of the way until the search bar is used.
+  const panel = form.closest(".heroask");
+  const more = (on) => panel && panel.classList.toggle("open", on);
+  if (panel) {
+    input.addEventListener("focus", () => more(true));
+    input.addEventListener("click", () => more(true));
+    addEventListener("pointerdown", (e) => panel.contains(e.target) || more(false));
+    addEventListener("focusin", (e) => panel.contains(e.target) || more(false));
+    addEventListener("keydown", (e) => e.key === "Escape" && more(false));
+  }
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    run();
+    more(false);
+  };
+  document.querySelectorAll("[data-question]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        input.value = button.textContent.replace(/ ↗$/, "");
+        run();
+        more(false);
+      }),
+  );
+}
+
+// Truvi: highlight the levers each initiative moved.
+const tree = document.querySelector("[data-tree]");
+if (tree)
+  tree.querySelectorAll("[data-hit]").forEach((button) => {
+    button.onclick = () => {
+      const on = button.getAttribute("aria-pressed") !== "true";
+      tree.querySelectorAll("[data-hit]").forEach((b) => b.setAttribute("aria-pressed", String(b === button && on)));
+      const hit = on ? button.dataset.hit.split(" ") : [];
+      tree.classList.toggle("focus", on);
+      tree.querySelectorAll("[data-lever]").forEach((n) => n.classList.toggle("lit", hit.includes(n.dataset.lever)));
+    };
+  });
+
+// Truvi: the scenario model (per-guest values from April 2024).
+const model = document.querySelector("[data-model]");
+if (model) {
+  const value = (name) => model.querySelector(`[name=${name}]`).valueAsNumber / 100;
+  const base = 0.7 * 0.65 * (0.75 * 21.8 + 0.25 * 6.36);
+  const update = () => {
+    const rpgj = value("start") * value("finish") * (value("waiver") * 21.8 + (1 - value("waiver")) * 6.36 + value("hero") * 9.5);
+    for (const name of ["start", "finish", "waiver", "hero"])
+      model.querySelector(`[data-out=${name}]`).textContent = Math.round(value(name) * 1000) / 10 + "%";
+    model.querySelector("[data-rpgj]").textContent = "€" + rpgj.toFixed(2);
+    const delta = Math.round((rpgj / base - 1) * 100);
+    model.querySelector("[data-delta]").textContent =
+      Math.abs(delta) < 1 ? "Starting point" : (delta > 0 ? "+" : "") + delta + "% vs starting point";
+  };
+  model.oninput = () => {
+    model.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    update();
+  };
+  model.querySelectorAll("[data-preset]").forEach((button) => {
+    button.onclick = () => {
+      const values = button.dataset.preset.split(",");
+      ["start", "finish", "waiver", "hero"].forEach((name, i) => (model.querySelector(`[name=${name}]`).value = values[i]));
+      update();
+      model.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    };
+  });
+  update();
+}
+
+// Truvi hub: side rail appears after the header and follows the chapter in view.
+const rail = document.querySelector(".tv-rail");
+if (rail && "IntersectionObserver" in window) {
+  const head = document.querySelector(".tv-head");
+  // Shown between the header and the closing block (next case + contact), which is wider than the chapters.
+  const end = document.querySelector(".case-end");
+  const seen = new Map();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) seen.set(e.target, e.isIntersecting);
+    rail.classList.toggle("on", !seen.get(head) && !(end && seen.get(end)));
+  });
+  io.observe(head);
+  if (end) io.observe(end);
+  const links = [...rail.querySelectorAll("[data-rail]")];
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("lit", a.dataset.rail === e.target.id));
+    },
+    { rootMargin: "-35% 0px -60% 0px" },
+  );
+  links.forEach((a) => { const s = document.getElementById(a.dataset.rail); if (s) spy.observe(s); });
+}
+
+// Prioritisation on the metric tree: uplift on a lever -> revenue per guest journey -> per effort point.
+const prio = document.querySelector("[data-prio]");
+if (prio) {
+  const base = { start: 70, finish: 65, waiver: 75, hero: 0 };
+  const price = { waiver: 21.81, deposit: 6.36, hero: 9.5 };
+  const levers = ["finish", "start", "waiver", "hero"];
+  const names = Object.fromEntries([...prio.querySelectorAll("[data-init]")].map((r) => [r.dataset.init, r.querySelector("b").textContent]));
+  const rpg = (v) => (v.waiver / 100) * price.waiver + (1 - v.waiver / 100) * price.deposit + (v.hero / 100) * price.hero;
+  const rpgj = (v) => (v.start / 100) * (v.finish / 100) * rpg(v);
+  const b0 = rpgj(base);
+  const pct = (x) => (x >= 0 ? "+" : "") + (Math.round(x * 1000) / 10).toFixed(1) + "%";
+  const eur = (x) => "€" + x.toFixed(2);
+  const q = (sel) => prio.querySelector(sel);
+  const update = (focus) => {
+    const all = { ...base };
+    const scores = [];
+    for (const k of levers) {
+      const on = q(`[data-on="${k}"]`).checked;
+      const up = Math.max(0, Number(q(`[data-up="${k}"]`).value) || 0);
+      const effort = Number(q(`[data-effort="${k}"]`).value) || 1;
+      const alone = { ...base, [k]: Math.min(100, base[k] + up) };
+      const gain = rpgj(alone) / b0 - 1;
+      q(`[data-rev="${k}"]`).textContent = pct(gain);
+      q(`[data-score="${k}"]`).textContent = (Math.round((gain * 1000) / effort) / 10).toFixed(1);
+      q(`[data-init="${k}"]`).classList.toggle("off", !on);
+      if (on) { all[k] = Math.min(100, base[k] + up); scores.push([k, gain / effort]); }
+    }
+    q('[data-val="start"]').textContent = all.start + "%";
+    q('[data-val="finish"]').textContent = all.finish + "%";
+    q('[data-val="waiver"]').textContent = all.waiver + "%";
+    q('[data-val="deposit"]').textContent = 100 - all.waiver + "%";
+    q('[data-val="hero"]').textContent = all.hero + "%";
+    q('[data-val="rpg"]').textContent = eur(rpg(all));
+    q('[data-val="rpgj"]').textContent = eur(rpgj(all));
+    q('[data-val="rpgj-delta"]').textContent = pct(rpgj(all) / b0 - 1) + " with all selected initiatives";
+    prio.querySelectorAll("[data-node]").forEach((n) => n.classList.toggle("changed", n.dataset.node in all && all[n.dataset.node] !== base[n.dataset.node]));
+    scores.sort((a, b) => b[1] - a[1]);
+    const max = scores[0]?.[1] || 1;
+    q("[data-rank]").innerHTML = scores
+      .map(([k, s]) => `<li data-for="${k}"><span>${names[k]}</span><i style="width:${Math.max(4, (s / max) * 100)}%"></i><b>${(Math.round(s * 1000) / 10).toFixed(1)}</b></li>`)
+      .join("");
+  };
+  const light = (k) => {
+    prio.querySelectorAll("[data-node]").forEach((n) => n.classList.toggle("lit", !!k && (n.dataset.node === k || n.dataset.node === "rpgj" || (["waiver", "hero"].includes(k) && n.dataset.node === "rpg") || (k === "waiver" && n.dataset.node === "deposit"))));
+  };
+  prio.addEventListener("input", () => update());
+  prio.addEventListener("change", () => update());
+  prio.querySelectorAll("[data-init]").forEach((r) => {
+    r.addEventListener("mouseenter", () => light(r.dataset.init));
+    r.addEventListener("focusin", () => light(r.dataset.init));
+    r.addEventListener("mouseleave", () => light(null));
+  });
+  update();
+}
+
+// Back links return to wherever the visitor came from (Home, Work, another case), not a fixed list.
+const from = (() => {
+  try {
+    const u = new URL(document.referrer);
+    return u.origin === location.origin && u.pathname.startsWith(root.pathname) && u.pathname !== location.pathname ? u : null;
+  } catch {
+    return null;
+  }
+})();
+if (from) {
+  const rest = from.pathname.slice(root.pathname.length).replace(/index\.html$/, "");
+  const names = { "": "home", "work/": "my work", "personal/": "my projects", "ai/": "AI", "about/": "about", "agents/": "agents" };
+  let moved = false;
+  addEventListener("hashchange", () => (moved = true));
+  for (const a of document.querySelectorAll("a.back")) {
+    if (new URL(a.href).pathname !== from.pathname) {
+      a.href = from.href;
+      a.textContent = "← Back" + (rest in names ? " to " + names[rest] : "");
+    }
+    a.onclick = (e) => {
+      if (!moved && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    };
+  }
+}

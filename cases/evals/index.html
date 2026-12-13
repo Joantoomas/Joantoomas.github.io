@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How good is an AI-written path? · Nimpo — Joan Tomàs</title><meta name="description" content="A blind eval system for Nimpo&#39;s AI coach, with a control group and quality, cost and time limits."><link rel="canonical" href="https://joantoomas.github.io/cases/evals/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Joan Tomàs · Product portfolio"><meta property="og:title" content="How good is an AI-written path? · Nimpo — Joan Tomàs"><meta property="og:description" content="A blind eval system for Nimpo&#39;s AI coach, with a control group and quality, cost and time limits."><meta property="og:url" content="https://joantoomas.github.io/cases/evals/">
+<meta property="og:image" content="https://joantoomas.github.io/assets/og/evals.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://joantoomas.github.io/assets/og/evals.jpg">
+<meta name="theme-color" content="#121315"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=dd0fd1391b"><script type="module" src="../../assets/client.mjs"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >My work</a><a href="../../personal/" >My projects</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a></div></nav></header>
+<main id="main"><article class="wrap nm nm-evals">
+  <header class="nm-evals-head">
+    <a class="back" href="../../cases/nimpo/">← Back to Nimpo</a>
+    <p class="eyebrow">Nimpo · AI quality</p>
+    <h1>How good is an AI-written path?</h1>
+    <p class="nm-deck">I built an eval system that compares how Nimpo writes paths against alternatives: blind, against a control, with cost and time limits.</p>
+  </header>
+
+  <figure class="nm-score" aria-labelledby="nm-score-title">
+    <h2 id="nm-score-title">First round: every candidate misses a limit</h2>
+    <div class="nm-score-table" role="table" aria-label="Pilot round results by configuration">
+      <div class="nm-score-row nm-score-th" role="row"><span role="columnheader">Configuration</span><span role="columnheader">Quality /5</span><span role="columnheader">Severe errors</span><span role="columnheader">Cost / path <small>limit $0.60</small></span><span role="columnheader">Time / path <small>limit 3 min</small></span><span role="columnheader">Result</span></div>
+      <div class="nm-score-row" role="row">
+        <span role="cell"><b>A</b> Live app</span>
+        <span role="cell" class="nm-over"><i class="nm-bar" style="--v:55.99999999999999%"></i>2.8</span>
+        <span role="cell" class="nm-over">33%</span>
+        <span role="cell">$0.28</span>
+        <span role="cell">1.9 min</span>
+        <span role="cell" class="nm-verdict">Baseline today</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>B</b> Path skill</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell">0%</span>
+        <span role="cell">$0.53</span>
+        <span role="cell" class="nm-over">3.3 min</span>
+        <span role="cell" class="nm-verdict">Too slow</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>C</b> Skill + reviewer</span>
+        <span role="cell"><i class="nm-bar" style="--v:98.00000000000001%"></i>4.9</span>
+        <span role="cell">0%</span>
+        <span role="cell" class="nm-over">$1.08</span>
+        <span role="cell" class="nm-over">5.8 min</span>
+        <span role="cell" class="nm-verdict">Best quality, over budget</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>D</b> Skill on Sonnet</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell">0%</span>
+        <span role="cell">$0.55</span>
+        <span role="cell" class="nm-over">4.0 min</span>
+        <span role="cell" class="nm-verdict">Loses every pair to C</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>E</b> Control, no skill</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell" class="nm-over">67%</span>
+        <span role="cell">$0.24</span>
+        <span role="cell">1.9 min</span>
+        <span role="cell" class="nm-verdict">Format errors</span>
+      </div>
+    </div>
+    <figcaption>The reviewer version won all three blind comparisons against the live app, but costs about $1.08 and 5.8 minutes per path. For now, the live app keeps its current engine. Pilot: 3 invented goals per configuration; cost and time are estimates at API prices.</figcaption>
+  </figure>
+
+  <ul class="nm-chips">
+    <li>5 configurations, one of them a control</li>
+    <li>Blind judge; each pair judged twice in swapped order</li>
+    <li>Quality, cost and time limits decide</li>
+    <li>Length bias measured</li>
+  </ul>
+
+  <section class="nm-tools" aria-label="The real tools">
+    <figure class="nm-shot nm-shot-wide"><img loading="lazy" decoding="async" width="1800" height="1250" src="../../assets/nimpo/evals-run.jpg" alt="Round panel: five configurations with scores, cost and time, and pairwise comparisons."><figcaption>Round panel. The real tool, in Catalan.</figcaption></figure>
+    <figure class="nm-shot"><img loading="lazy" decoding="async" width="1540" height="790" src="../../assets/nimpo/evals-provador.jpg" alt="Path tester comparing the same goal written with Opus, Sonnet and Haiku."><figcaption>Path tester: one goal, three models, side by side.</figcaption></figure>
+    <figure class="nm-shot"><img loading="lazy" decoding="async" width="1800" height="1250" src="../../assets/nimpo/evals-dashboard.jpg" alt="Eval dashboard with the latest round and score charts per dimension."><figcaption>Dashboard that tracks every round.</figcaption></figure>
+  </section>
+
+  <p class="nm-more"><a class="textlink" href="../../cases/nimpo/">Explore Nimpo ↗</a></p>
+</article><div class="wrap case-end"><a class="feature project" href="../../cases/triella/"><div class="visual triella" role="img" aria-label="Real screens from Triella"><div class="nm-card-phones"><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-08.jpg" alt=""><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-01.jpg" alt=""><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-07.jpg" alt=""></div></div><div class="featuretext"><div class="eyebrow">Next case · Personal project</div><h3>Triella</h3><p>A zero-to-one experiment: can three strangers have a great time over a beer? Demand research, a liquidity model, a matching model and a Flutter app.</p><div class="tags"><span class="tag">0→1</span><span class="tag">Product discovery</span><span class="tag">Marketplace</span><span class="tag">Flutter</span></div><span class="textlink">Explore project ↗</span></div></a><section class="contactband" aria-labelledby="contact-band"><div><h2 id="contact-band">Let’s talk.</h2><p>Open to Senior Product Manager, Product Lead and Head of Product roles.</p></div><a class="cta" href="https://www.linkedin.com/in/joantomas/">Contact me on LinkedIn <span>↗</span></a></section></div></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><span class="footerlinks"><a href="../../about/#contact">Contact</a><a href="../../agents/">For agents</a></span><a href="#main">Back to top ↑</a></footer></div>
+</body></html>

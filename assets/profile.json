@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 1,
+  "name": "Joan Tomàs Ambròs",
+  "location": "Barcelona",
+  "contact": "https://www.linkedin.com/in/joantomas/",
+  "projects": [
+    {
+      "id": "ab",
+      "name": "The impact of a single button",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Experiment",
+      "tags": [
+        "Experimentation",
+        "Analytics",
+        "UX"
+      ],
+      "keywords": [
+        "monetization",
+        "monetisation",
+        "checkout",
+        "payment",
+        "experiment",
+        "testing"
+      ],
+      "context": "On Truvi’s guest payment page, the continue button sat at the bottom of the content. Guests had to scroll to reach it. I wanted to know whether keeping the action in view would help guests proceed without changing the product, its price or the payment steps.",
+      "approach": "I led an A/B test comparing the original page with a version that kept the payment button visible as guests scrolled. Guest revenue was the primary metric. We also tracked payment rate, overall conversion and customer satisfaction so we could see whether a checkout gain came at a cost elsewhere.",
+      "outcome": "The floating button increased revenue per guest journey by 4.5% and payment rate by 3.1%. The experiment detected no statistically significant change in overall conversion or satisfaction. The variant was rolled out to 100% of traffic in January 2025.",
+      "evidence": "Experiment results, the original test plan and the incident report from rollout day.",
+      "url": "https://joantoomas.github.io/cases/ab/#evidence"
+    },
+    {
+      "id": "d2c",
+      "name": "Two D2C brands, one worked",
+      "company": "Peacefalls & Your Happy Pet Store",
+      "role": "Founder",
+      "type": "Founder",
+      "tags": [
+        "Ecommerce",
+        "Paid media",
+        "Unit economics"
+      ],
+      "keywords": [
+        "peacefalls",
+        "happy",
+        "pet",
+        "dropshipping",
+        "ecommerce",
+        "shopify",
+        "d2c",
+        "ads",
+        "facebook",
+        "google",
+        "paid",
+        "media",
+        "founder"
+      ],
+      "context": "Between my engineering job and co-founding Nuwe, I launched two direct-to-consumer brands on a dropshipping model: Peacefalls and Your Happy Pet Store. My own money was at stake, so every customer had to pay for itself.",
+      "approach": "I ran everything: product selection, store, creatives, paid acquisition on Facebook Ads and Google Ads, SEO, funnel optimisation and the full P&L. Each campaign was an experiment judged by its unit economics.",
+      "outcome": "Peacefalls made about €18,000 in revenue at a 3.0 return on ad spend (ROAS). One of the two brands worked much better than the other. The skills I built here, paid media, funnels and unit economics, shaped how I approached growth as a founder and as a product manager.",
+      "evidence": "Revenue, orders and ad spend from the store’s own accounting; campaign structure from Facebook Ads invoices; the ads and the store shown are the originals.",
+      "url": "https://joantoomas.github.io/cases/d2c/#evidence"
+    },
+    {
+      "id": "drunk",
+      "name": "Drunkimeter",
+      "company": "Independent",
+      "role": "Creator",
+      "type": "Personal",
+      "tags": [
+        "Flutter",
+        "Firebase",
+        "Real-time",
+        "Consumer UX"
+      ],
+      "keywords": [],
+      "context": "During a night out it is easy to lose count, and the user has seconds of attention. The app had to adapt to that moment: log a drink in one tap, see a rough estimate, alone or with friends.",
+      "approach": "Four builds over ten months (June 2025 to April 2026): FlutterFlow and Firebase, a Lovable prototype, a local-first Flutter rebuild with Riverpod coded with AI agents, then Firebase Auth and Firestore for shared sessions friends join with a six-character code. The estimate uses the Widmark formula.",
+      "outcome": "A working prototype with accounts, one-tap logging, a live estimate gauge, shared real-time sessions, summaries and cloud history, with Android and iOS builds. No store release and no user metrics. Next directions: a personal estimate, a separate effect score and a night companion.",
+      "evidence": "Estimates are for awareness only and never a basis for deciding whether to drive.",
+      "url": "https://joantoomas.github.io/cases/drunk/#evidence"
+    },
+    {
+      "id": "evals",
+      "name": "How good is an AI-written path?",
+      "company": "Nimpo",
+      "role": "Creator & Product Builder",
+      "type": "Personal",
+      "tags": [
+        "AI evals",
+        "LLM quality",
+        "Cost"
+      ],
+      "keywords": [
+        "evals",
+        "evaluation",
+        "llm",
+        "quality",
+        "cost",
+        "judge"
+      ],
+      "context": "Pingo, Nimpo's AI coach, writes a personal path for any goal. Before changing how it writes, I needed a way to tell whether a path is actually better.",
+      "approach": "I built an eval system that compares the live app with alternative configurations and a control without instructions, using invented goals. A blind judge scores each path and judges every pair twice in swapped order. A candidate must also stay within cost and time limits per path.",
+      "outcome": "In the first pilot round, the version with a reviewer won all three blind comparisons against the live app, but cost about $1.08 and took 5.8 minutes per path, above the $0.60 and 3-minute limits. The sample is small: it tests the system, not a final verdict.",
+      "evidence": "Pilot round of 10 December 2026: 3 invented goals per configuration. Cost and time are estimates at API prices.",
+      "url": "https://joantoomas.github.io/cases/evals/#evidence"
+    },
+    {
+      "id": "growth",
+      "name": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "role": "Product Manager, leading the guest area",
+      "type": "Strategy",
+      "tags": [
+        "Growth",
+        "Monetization",
+        "Product leadership"
+      ],
+      "keywords": [
+        "truvi",
+        "superhog",
+        "guest",
+        "guests",
+        "b2c",
+        "annual",
+        "yearly",
+        "yoy",
+        "ownership",
+        "north",
+        "star",
+        "vertical",
+        "funnel",
+        "checkin",
+        "hero"
+      ],
+      "context": "Operators buy Truvi to protect their properties; guests are the ones who go through it. Before a stay they verify their identity, accept an agreement, choose protection and pay. When I joined, the guest area had no metrics system and no satisfaction survey.",
+      "approach": "I rebuilt the funnel from raw data, chose revenue per guest journey as the north star and built a scenario model that set the area's first targets. We bet on redesigning the guest journey, re-modelled guest products and payments, and built the ability to A/B test the journey, with guardrails and written stop rules.",
+      "outcome": "B2C revenue grew 47% year on year and the guest vertical reached 30% of total company revenue. A new monetisation product reached 11% conversion. The first A/B test raised revenue per guest journey by 4.5% and was rolled out. Business and team outcomes, not individual attribution.",
+      "evidence": "Figures from my CV, the area's planning model and the A/B test results. Absolute company revenue and volumes are omitted.",
+      "url": "https://joantoomas.github.io/cases/growth/#evidence"
+    },
+    {
+      "id": "nimpo",
+      "name": "Nimpo",
+      "company": "Independent",
+      "role": "Creator & Product Builder",
+      "type": "Personal",
+      "tags": [
+        "AI",
+        "Mobile app",
+        "End-to-end building"
+      ],
+      "keywords": [
+        "ai",
+        "artificial intelligence",
+        "llm",
+        "pingo",
+        "mission",
+        "missions",
+        "builder",
+        "path"
+      ],
+      "context": "People start meaningful goals and lose momentum when the next step is unclear.",
+      "approach": "Nimpo turns a goal into a path of milestones and one small daily mission. Pingo, an AI coach, reads the goal, asks only when it matters, refuses unsafe goals and writes a path at the person's level. I designed and built it end to end with AI coding agents: from first commit on 20 November 2026 to TestFlight on 2 December and nimpo.app on 7 December.",
+      "outcome": "Nimpo is in closed beta on iOS, Android and web, in English, Spanish and Catalan. The page shows real screens of the current app.",
+      "evidence": "Real screens captured from the app in December 2026, plus the project's history: 114 merged pull requests and 92 logged decisions.",
+      "url": "https://joantoomas.github.io/cases/nimpo/#evidence"
+    },
+    {
+      "id": "nuwe",
+      "name": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "role": "Co-founder & CPO",
+      "type": "Founder",
+      "tags": [
+        "0→1",
+        "Business models",
+        "Founder"
+      ],
+      "keywords": [
+        "founder",
+        "founded",
+        "cofounder",
+        "startup",
+        "scratch",
+        "funding",
+        "hackathon",
+        "hackathons",
+        "pivot",
+        "pivots",
+        "business",
+        "model",
+        "models",
+        "investors",
+        "fundraising"
+      ],
+      "context": "Nuwe brought developers and companies together around technical challenges. Companies wanted to see how someone actually works before hiring; developers wanted a way to show what they could build. The open question was who would pay to solve it.",
+      "approach": "The product used employer-backed challenges as the point of contact. As co-founder and CPO, I led discovery and product-market fit validation, defined go-to-market and acquisition experiments, and worked with investors on how growth assumptions affected the roadmap. We tested almost every business model: B2B and B2C, a SaaS for matching developers, developer subscriptions, referrals, lead generation, code leagues and paid learning.",
+      "outcome": "Most models did not hold. What got traction was companies paying for hackathons and employer branding to reach and hire developers. Nuwe raised $1M in venture funding, a company milestone.",
+      "evidence": "Funding as reported in my CV; milestones from the company’s public record.",
+      "url": "https://joantoomas.github.io/cases/nuwe/#evidence"
+    },
+    {
+      "id": "prio",
+      "name": "Prioritising on the metric tree",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Tool",
+      "tags": [
+        "Prioritisation",
+        "Metric tree",
+        "Business impact"
+      ],
+      "keywords": [
+        "calculator",
+        "effort",
+        "impact",
+        "metric tree",
+        "prioritisation",
+        "prioritization",
+        "revenue",
+        "roadmap"
+      ],
+      "context": "The guest area had more ideas than capacity: fix the funnel, get more guests to start, shift the payment mix, sell a new product. Each one moved a different branch of the metric tree, so they could not be compared on gut feeling.",
+      "approach": "I attached each initiative to the lever it moves in the tree: start rate, completion, payment mix or Check-in Hero. The tree converts the expected uplift into revenue per guest journey, and dividing by effort gives the order. The original sheet scored each goal for impact and effort; the interactive version shows the revenue behind the impact.",
+      "outcome": "Completion came out on top: the largest revenue lever for the least effort. It is why the year's bet was the guest journey redesign. The interactive uses the real April 2024 starting point, the scenario uplifts from the planning model and the original effort scores.",
+      "evidence": "The planning model (April 2024 baseline and per-guest values) and the original Prio Initiatives sheet.",
+      "url": "https://joantoomas.github.io/cases/prio/#evidence"
+    },
+    {
+      "id": "service",
+      "name": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "role": "Product Manager",
+      "type": "Product",
+      "tags": [
+        "Marketplace",
+        "Funnel",
+        "Growth plan"
+      ],
+      "keywords": [
+        "marketplace",
+        "driver",
+        "courier",
+        "logistics",
+        "two-sided",
+        "couriers",
+        "drivers",
+        "employer",
+        "pilot",
+        "churn"
+      ],
+      "context": "Service Club Delivery connected couriers looking for work with companies that needed drivers. The Drivers product had to work for both sides: a courier looking for a relevant job and an employer trying to fill a role fast, cheaply and without the chaos of hiring. The business goal was simple and hard: start selling and create recurring revenue.",
+      "approach": "On the courier side I redid the whole candidate flow and expanded the entry points into job applications. On the employer side I built a lead-generation page for sales. With the CEO and CTO I also set out how the business would grow: one pilot client retained for three months, then five pilots, then broad acquisition, with monthly churn under 10% as a guardrail.",
+      "outcome": "Rebuilding the candidate flow improved courier conversion by 41%, from entering the platform to applying for a job and completing the application. The phased plan defined how to test the employer proposition before expanding the marketplace.",
+      "evidence": "Conversion as reported in my CV. The pilot sequence and churn guardrail were planning objectives, not results.",
+      "url": "https://joantoomas.github.io/cases/service/#evidence"
+    },
+    {
+      "id": "strategy",
+      "name": "Defining a company-wide strategy",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Strategy",
+      "tags": [
+        "Business strategy",
+        "Product leadership",
+        "OKRs"
+      ],
+      "keywords": [
+        "strategy",
+        "strategic",
+        "leadership",
+        "roadmap",
+        "okr",
+        "goals"
+      ],
+      "context": "I owned the guest-facing product at Truvi. When I led the definition of the following year’s product strategy, a company revenue target on its own gave the team little guidance about what to build.",
+      "approach": "I connected the financial objective to levers that teams could influence. In the guest journey, payment rate and revenue per journey give different signals. Tracking both makes it possible to examine the value of a checkout change alongside how often guests pay. The strategy proposed assigning owners to key results, estimating the business impact of initiatives and reviewing progress monthly.",
+      "outcome": "The work produced a strategy and a target-setting model that connected financial assumptions with roadmap choices. For an example of a decision with measured results, follow the separate checkout experiment.",
+      "evidence": "Excerpts of the real strategy page for 2025–26, with names and figures blurred. The targets describe proposed outcomes.",
+      "url": "https://joantoomas.github.io/cases/strategy/#evidence"
+    },
+    {
+      "id": "triella",
+      "name": "Triella",
+      "company": "Independent",
+      "role": "Creator: product, research and the app",
+      "type": "Personal",
+      "tags": [
+        "0→1",
+        "Product discovery",
+        "Marketplace",
+        "Flutter"
+      ],
+      "keywords": [],
+      "context": "It began as an app for consensual experiences between more than two people. Research and six weeks of iteration turned it into a social chemistry app: curated trios, psychological compatibility and real meetups, with no swiping.",
+      "approach": "Survey of 126 people in Barcelona (Feb 2026), a liquidity simulation for three-person matching, a 15-question compatibility survey with a proposed triad score, safety from the alpha, and a Flutter app built with AI coding agents. North star: successful trio experiences.",
+      "outcome": "At least one real meetup between three people, the behaviour the alpha set out to test. Survey: 11 of 126 would surely use such an app and 84 would only use it for free. No product–market fit or public launch claimed.",
+      "evidence": "Survey results (aggregate), my product documents, screens captured from the Flutter app and the design files of three explored directions.",
+      "url": "https://joantoomas.github.io/cases/triella/#evidence"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "truvi-scope",
+      "kind": "Responsibility",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Leading Truvi's guest area, the B2C vertical of a B2B2C SaaS",
+      "text": "As Product Manager I led the guest area: strategy, roadmap, discovery and delivery for everything guests do before a stay. I led a cross-functional squad (tech lead, designer, front-end, back-end and QA, working with data) and worked directly with the CEO, CTO and Head of Product.",
+      "tags": [
+        "ownership",
+        "leadership",
+        "team",
+        "squad",
+        "B2C",
+        "B2B2C",
+        "stakeholders"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#scope"
+    },
+    {
+      "id": "truvi-baseline",
+      "kind": "Method",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Rebuilding the funnel from raw data on day one",
+      "text": "The guest area had no metrics system and no satisfaction survey. From database exports I rebuilt the funnel: about 7 in 10 guests started the journey, 65% of those finished and fewer than half completed overall. Revenue per guest journey was about €8.",
+      "tags": [
+        "data",
+        "analytics",
+        "funnel",
+        "baseline",
+        "SQL",
+        "conversion"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#start"
+    },
+    {
+      "id": "truvi-tickets",
+      "kind": "Discovery",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Using support tickets as a discovery source",
+      "text": "Identity verification generated about 38 support tickets for every 100 guests who started the journey. The largest single cause was an ID document the system did not support, which made verification a product problem rather than a support problem.",
+      "tags": [
+        "discovery",
+        "support",
+        "operations",
+        "insight",
+        "research"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#start"
+    },
+    {
+      "id": "truvi-northstar",
+      "kind": "Decision",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Choosing revenue per guest journey as the north star",
+      "text": "Total revenue and bookings depend on how many operators sales brings in, which the guest team could not control. Revenue per guest journey moves only when the product turns more journeys into completed, paid ones, so the team could own it. I broke it into start rate, completion rate, payment mix and new products, with guest satisfaction and support load as guardrails.",
+      "tags": [
+        "north star",
+        "metrics",
+        "metric tree",
+        "KPI",
+        "monetization",
+        "trade-off",
+        "decision"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#north-star"
+    },
+    {
+      "id": "truvi-model",
+      "kind": "Method",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "A scenario model before a roadmap",
+      "text": "I built a spreadsheet model of the guest funnel to compare scenarios. Fixing only the funnel (75% start, 75% completion) took revenue per journey from €8.17 to €10.1, +24%. Adding a new product on top reached €13.0, +59%. The model set the area's first targets and worked as its P&L for about a year, until the data team rebuilt it in a BI tool.",
+      "tags": [
+        "financial model",
+        "P&L",
+        "forecast",
+        "targets",
+        "business case",
+        "monetization",
+        "data"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#model"
+    },
+    {
+      "id": "truvi-targets",
+      "kind": "Target",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "The guest area's first three-month targets",
+      "text": "Targets, not results: revenue per guest journey from €8.1 to €9.3, overall conversion from 46% to 49%, completion from 65% to 70%, CSAT from 3.62 to 3.9 and Trustpilot from 2.5 to 3.0.",
+      "tags": [
+        "OKR",
+        "targets",
+        "goals",
+        "CSAT",
+        "Trustpilot"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#model"
+    },
+    {
+      "id": "truvi-bet",
+      "kind": "Decision",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Betting on the guest journey redesign",
+      "text": "I took three options to the Head of Product and the CEO: build trust, fix drop-offs or create new revenue. We prioritised redesigning the guest journey. In the model, conversion was the largest lever, and a redesign also addressed trust.",
+      "tags": [
+        "prioritization",
+        "decision",
+        "trade-off",
+        "stakeholders",
+        "CEO",
+        "difficult decision",
+        "strategy"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#bet"
+    },
+    {
+      "id": "truvi-discovery",
+      "kind": "Discovery",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Discovery for a journey nobody chooses",
+      "text": "Before redesigning, the team mapped personas and the customer journey, ran user interviews and tests, built a failure map of what could go wrong at each step, held journey reviews, surveyed guests on illustrations and read every CSAT comment.",
+      "tags": [
+        "discovery",
+        "user research",
+        "interviews",
+        "personas",
+        "UX",
+        "journey"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#redesign"
+    },
+    {
+      "id": "truvi-csat",
+      "kind": "Product",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Giving guests a voice with CSAT",
+      "text": "I set up guest satisfaction tracking (CSAT) alongside Trustpilot so changes could be judged by how guests felt, not only by revenue. The starting score was 3.62 out of 5.",
+      "tags": [
+        "CSAT",
+        "satisfaction",
+        "feedback",
+        "guardrail",
+        "customer experience"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#start"
+    },
+    {
+      "id": "truvi-payments",
+      "kind": "Product",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Re-modelling guest products and payments",
+      "text": "I redesigned how guest products and payments were modelled, so a new product could be added without rebuilding the flow. That opened the way to new revenue streams and a guest shop.",
+      "tags": [
+        "platform",
+        "payments",
+        "architecture",
+        "monetization",
+        "scalability"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#redesign"
+    },
+    {
+      "id": "truvi-ab-capability",
+      "kind": "Method",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Building the ability to A/B test the guest journey",
+      "text": "With engineering and data I specified the experimentation setup: feature flags, each journey assigned once and kept in its variant, every assignment logged, an A/A test first to prove the split, stop rules written in advance and no sharing of non-significant results as wins. In my handover: 'We have the capability to A/B test anything now.'",
+      "tags": [
+        "experimentation",
+        "A/B testing",
+        "A/A test",
+        "feature flags",
+        "statistics",
+        "data"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#experiments"
+    },
+    {
+      "id": "truvi-floating",
+      "kind": "Experiment",
+      "case": "ab",
+      "caseName": "The impact of a single button",
+      "company": "Truvi",
+      "title": "Floating payment button: +4.5% revenue per guest journey",
+      "text": "Hypothesis: keeping the payment button always visible increases guest revenue. Primary metric guest revenue; guardrails conversion, paid journeys and CSAT. Result: +4.5% revenue per guest journey and +3.1% payment rate, with no significant change in conversion or satisfaction. Rolled out to 100% of traffic in January 2025.",
+      "tags": [
+        "A/B test",
+        "experiment",
+        "checkout",
+        "conversion",
+        "revenue",
+        "measurable impact"
+      ],
+      "url": "https://joantoomas.github.io/cases/ab/#evidence"
+    },
+    {
+      "id": "truvi-incident",
+      "kind": "Learning",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "The day we almost shipped the losing variant",
+      "text": "The winning variant was called 'Fixed' in code and 'the floating one' by everyone else. On rollout day, a mismatched ticket, different flags in development and production and cached test sessions made the team believe the test had been reversed, and the losing version briefly got all traffic. Re-testing in production confirmed the original result. I wrote the incident report and changed the process: plain-language variant names, one source of truth per test and a pre-launch checklist.",
+      "tags": [
+        "failure",
+        "mistake",
+        "incident",
+        "lesson",
+        "post-mortem",
+        "process",
+        "experimentation"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#incident"
+    },
+    {
+      "id": "truvi-checkin-hero",
+      "kind": "Product",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Check-in Hero, a new guest revenue product",
+      "text": "A new revenue product for guests, taken from MVP through UX iterations, A/B tests and changes to pricing and terms.",
+      "tags": [
+        "new product",
+        "monetization",
+        "pricing",
+        "MVP",
+        "revenue stream",
+        "launch"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#revenue"
+    },
+    {
+      "id": "truvi-new-product",
+      "kind": "Result",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "A new monetisation product reached 11% conversion",
+      "text": "A new monetisation product launched during my time leading the guest area reached 11% conversion, creating an incremental revenue stream. A team outcome.",
+      "tags": [
+        "monetization",
+        "conversion",
+        "new revenue",
+        "measurable impact",
+        "launch"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#results"
+    },
+    {
+      "id": "truvi-growth",
+      "kind": "Result",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "B2C revenue +47% year on year, 30% of company revenue",
+      "text": "B2C revenue grew 47% year on year and the guest vertical reached 30% of total company revenue. Business and team outcomes, not individual attribution.",
+      "tags": [
+        "growth",
+        "revenue",
+        "impact",
+        "results",
+        "measurable impact",
+        "numbers"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#results"
+    },
+    {
+      "id": "truvi-mentoring",
+      "kind": "Responsibility",
+      "case": "growth",
+      "caseName": "Owning Truvi's guest business",
+      "company": "Truvi",
+      "title": "Mentoring junior product managers",
+      "text": "Alongside leading the guest area, I mentored junior product managers at Truvi.",
+      "tags": [
+        "mentoring",
+        "coaching",
+        "leadership",
+        "people",
+        "team"
+      ],
+      "url": "https://joantoomas.github.io/cases/growth/#strategy"
+    },
+    {
+      "id": "truvi-strategy",
+      "kind": "Responsibility",
+      "case": "strategy",
+      "caseName": "Defining a company-wide strategy",
+      "company": "Truvi",
+      "title": "Leading the 2025–26 company-wide product strategy",
+      "text": "I led the development of a company-wide strategy connecting business vision, financial objectives and cross-functional execution, in six dimensions: strategic direction, financial objectives, actionable levers, strategic pillars and OKRs, strategy to execution and performance tracking.",
+      "tags": [
+        "company strategy",
+        "OKR",
+        "vision",
+        "leadership",
+        "executive",
+        "planning"
+      ],
+      "url": "https://joantoomas.github.io/cases/strategy/#evidence"
+    },
+    {
+      "id": "truvi-rrpr",
+      "kind": "Decision",
+      "case": "strategy",
+      "caseName": "Defining a company-wide strategy",
+      "company": "Truvi",
+      "title": "One definition of success for the whole company",
+      "text": "The strategy proposed revenue retained after resolutions as the shared financial objective: in-scope revenue less damage waiver and host resolution payouts. A planning metric, not net profit, that every team could connect to.",
+      "tags": [
+        "metrics",
+        "financial objective",
+        "alignment",
+        "decision",
+        "north star"
+      ],
+      "url": "https://joantoomas.github.io/cases/strategy/#evidence"
+    },
+    {
+      "id": "truvi-prio",
+      "kind": "Method",
+      "case": "prio",
+      "caseName": "Prioritising on the metric tree",
+      "company": "Truvi",
+      "title": "Prioritising on the metric tree, in revenue",
+      "text": "Each initiative was attached to the lever it moves in the metric tree (start rate, completion, payment mix, Check-in Hero). The tree converts its uplift into revenue per guest journey and dividing by effort gives the order. Completion came first, which is why the year's bet was the journey redesign.",
+      "tags": [
+        "decision making",
+        "framework",
+        "impact",
+        "metric tree",
+        "prioritization",
+        "revenue",
+        "roadmap",
+        "trade-off"
+      ],
+      "url": "https://joantoomas.github.io/cases/prio/#tool"
+    },
+    {
+      "id": "sc-sequence",
+      "kind": "Decision",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "First paying client before broad acquisition",
+      "text": "For the new Drivers line, I sequenced the roadmap around proof before scale: one pilot client retained for three months, then five pilots, then broad acquisition, with monthly churn under 10% as a guardrail. The plan was defined with the CEO and CTO.",
+      "tags": [
+        "marketplace",
+        "sequencing",
+        "go-to-market",
+        "strategy",
+        "decision",
+        "B2B",
+        "pilot"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#sequence"
+    },
+    {
+      "id": "sc-funnel",
+      "kind": "Result",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "+41% courier conversion from the candidate-flow rebuild",
+      "text": "Rebuilding the candidate flow improved courier conversion by 41%, from entering the platform to applying for a job and completing the application.",
+      "tags": [
+        "conversion",
+        "funnel",
+        "marketplace",
+        "measurable impact",
+        "results"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#funnel"
+    },
+    {
+      "id": "sc-candidate-flow",
+      "kind": "Product",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "Redesigning the candidate flow end to end",
+      "text": "I redid the whole candidate flow and expanded the entry points into job applications, to bring in more couriers and generate more marketing-qualified leads. It improved courier conversion by 41%.",
+      "tags": [
+        "UX",
+        "discovery",
+        "flow",
+        "acquisition",
+        "marketplace",
+        "supply"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#funnel"
+    },
+    {
+      "id": "sc-employer-side",
+      "kind": "Product",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "The employer side: a lead-generation page for sales",
+      "text": "For employers, I built a lead-generation page to produce sales-qualified leads, and worked on the message with UX: hiring drivers made easy and affordable.",
+      "tags": [
+        "B2B",
+        "lead generation",
+        "sales",
+        "demand",
+        "marketplace",
+        "positioning"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#funnel"
+    },
+    {
+      "id": "nuwe-cpo",
+      "kind": "Responsibility",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "Co-founder and CPO of a venture-backed startup",
+      "text": "For two years I co-founded and led product at Nuwe: building from zero to one, leading discovery, experimentation and product-market fit validation, defining go-to-market and acquisition experiments, and working directly with investors on growth strategy and the roadmap.",
+      "tags": [
+        "founder",
+        "co-founder",
+        "CPO",
+        "startup",
+        "0 to 1",
+        "from scratch",
+        "leadership",
+        "investors"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#role"
+    },
+    {
+      "id": "nuwe-models",
+      "kind": "Experiment",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "Testing almost every business model",
+      "text": "In the search for product-market fit we tested B2B and B2C, a SaaS for matching developers with companies, subscriptions for developers, referrals, lead generation, code leagues and paid learning. Most did not hold.",
+      "tags": [
+        "business model",
+        "pivot",
+        "product-market fit",
+        "monetization",
+        "failed experiments",
+        "SaaS",
+        "subscription"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#models"
+    },
+    {
+      "id": "nuwe-hackathons",
+      "kind": "Result",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "The model that got traction: hackathons and employer branding",
+      "text": "What worked was companies paying for hackathons and employer branding to reach and hire developers.",
+      "tags": [
+        "traction",
+        "business model",
+        "B2B",
+        "marketplace",
+        "monetization",
+        "employer branding"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#traction"
+    },
+    {
+      "id": "nuwe-funding",
+      "kind": "Result",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "$1M raised in venture funding",
+      "text": "Nuwe raised $1M in venture funding. A company milestone.",
+      "tags": [
+        "fundraising",
+        "venture capital",
+        "investors",
+        "startup"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#traction"
+    },
+    {
+      "id": "d2c-peacefalls",
+      "kind": "Result",
+      "case": "d2c",
+      "caseName": "Two D2C brands, one worked",
+      "company": "Peacefalls & Your Happy Pet Store",
+      "title": "€18k in revenue at a 3.0 ROAS with Peacefalls",
+      "text": "Peacefalls, one of two dropshipping brands I launched, made about €18,000 in revenue at a 3.0 return on ad spend (ROAS).",
+      "tags": [
+        "ecommerce",
+        "D2C",
+        "revenue",
+        "founder",
+        "from scratch",
+        "measurable impact"
+      ],
+      "url": "https://joantoomas.github.io/cases/d2c/#evidence"
+    },
+    {
+      "id": "d2c-paid",
+      "kind": "Learning",
+      "case": "d2c",
+      "caseName": "Two D2C brands, one worked",
+      "company": "Peacefalls & Your Happy Pet Store",
+      "title": "Where I learned paid media and unit economics",
+      "text": "Running two stores with my own money taught me paid acquisition on Facebook Ads and Google Ads, SEO, funnel optimisation and unit economics, with the full P&L on me.",
+      "tags": [
+        "paid media",
+        "growth",
+        "marketing",
+        "ads",
+        "unit economics",
+        "P&L",
+        "acquisition"
+      ],
+      "url": "https://joantoomas.github.io/cases/d2c/#evidence"
+    },
+    {
+      "id": "nimpo-build",
+      "kind": "Result",
+      "case": "nimpo",
+      "caseName": "Nimpo",
+      "company": "Independent",
+      "title": "From first commit to TestFlight in 12 days, built with AI agents",
+      "text": "I designed and built Nimpo end to end with AI coding agents: first commit on 20 November 2026, TestFlight on 2 December and nimpo.app on 7 December, with 114 merged pull requests and 92 logged decisions.",
+      "tags": [
+        "AI",
+        "AI agents",
+        "Claude Code",
+        "building",
+        "from scratch",
+        "speed",
+        "mobile"
+      ],
+      "url": "https://joantoomas.github.io/cases/nimpo/"
+    },
+    {
+      "id": "nimpo-pingo",
+      "kind": "Product",
+      "case": "nimpo",
+      "caseName": "Nimpo",
+      "company": "Independent",
+      "title": "Pingo, an AI coach that writes only when it has to",
+      "text": "Pingo reads a goal, asks only when it matters, refuses unsafe goals and writes a path at the person's level. It reuses a shared library first; a large model writes new paths, a validator checks them and a small model translates on demand.",
+      "tags": [
+        "AI",
+        "LLM",
+        "product design",
+        "cost",
+        "architecture",
+        "safety"
+      ],
+      "url": "https://joantoomas.github.io/cases/nimpo/#pingo"
+    },
+    {
+      "id": "evals-decision",
+      "kind": "Decision",
+      "case": "evals",
+      "caseName": "How good is an AI-written path?",
+      "company": "Nimpo",
+      "title": "Not shipping the version that wrote better",
+      "text": "A version with a reviewer won all three blind comparisons against the live app, but cost about $1.08 and took 5.8 minutes per path, above the $0.60 and 3-minute limits. Quality alone did not justify shipping it.",
+      "tags": [
+        "AI evals",
+        "trade-off",
+        "cost",
+        "latency",
+        "quality",
+        "decision",
+        "difficult decision"
+      ],
+      "url": "https://joantoomas.github.io/cases/evals/"
+    },
+    {
+      "id": "evals-method",
+      "kind": "Method",
+      "case": "evals",
+      "caseName": "How good is an AI-written path?",
+      "company": "Nimpo",
+      "title": "Blind evals with a control group and cost limits",
+      "text": "The eval system compares the live app with alternative configurations and a control without instructions. A blind judge scores each path and judges every pair twice in swapped order, and every candidate must stay within cost and time limits.",
+      "tags": [
+        "AI evals",
+        "LLM",
+        "quality",
+        "evaluation",
+        "judge",
+        "methodology",
+        "experiment"
+      ],
+      "url": "https://joantoomas.github.io/cases/evals/"
+    },
+    {
+      "id": "nuwe-mechanism",
+      "kind": "Product",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "Online hackathons that simulate real work",
+      "text": "Nuwe's model that got traction: gamified online hackathons, sponsored by companies, that simulate real work in the sponsor's team. Companies paid to reach and hire developers and to build their employer brand.",
+      "tags": [
+        "hackathon",
+        "employer branding",
+        "talent",
+        "recruiting",
+        "B2B",
+        "gamification"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#traction"
+    },
+    {
+      "id": "nuwe-milestones",
+      "kind": "Result",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "From pre-seed to corporate clients",
+      "text": "Pre-seed round in March 2021; a hackathon at Mobile World Congress with global corporates in January 2022; more corporate clients in pharma, banking, energy and software by April 2022.",
+      "tags": [
+        "traction",
+        "milestones",
+        "clients",
+        "enterprise",
+        "startup"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#traction"
+    },
+    {
+      "id": "nuwe-learning-customer",
+      "kind": "Learning",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "The user is not always the customer",
+      "text": "Developers used Nuwe; companies paid for it. Each business model was a bet on who pays and why, and needed its own hypothesis, test and kill signal, like any feature.",
+      "tags": [
+        "business model",
+        "learning",
+        "B2B2C",
+        "monetization",
+        "pivot"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#learnings"
+    },
+    {
+      "id": "sc-problem",
+      "kind": "Discovery",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "Who Service Club was really selling to",
+      "text": "Clients were low-margin companies, not specialised in hiring and often understaffed. The proposition became taking the chaos out of hiring drivers: cheaper, fast and simple, with the product doing the filtering.",
+      "tags": [
+        "discovery",
+        "customer",
+        "value proposition",
+        "B2B",
+        "positioning",
+        "research"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#problem"
+    },
+    {
+      "id": "sc-impact-map",
+      "kind": "Method",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "An impact map from goal to every team",
+      "text": "I connected the business goal (start selling and create recurring revenue) to actors, impacts and deliverables for sales, marketing, product, operations and finance, so every team pulled towards the same first client.",
+      "tags": [
+        "impact mapping",
+        "alignment",
+        "stakeholders",
+        "cross-functional",
+        "planning",
+        "roadmap"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#impact"
+    },
+    {
+      "id": "sc-two-sided",
+      "kind": "Product",
+      "case": "service",
+      "caseName": "Growing a two-sided marketplace",
+      "company": "Service Club Delivery",
+      "title": "Designing for both sides of a marketplace",
+      "text": "Couriers explore jobs, answer each client's requirements, upload documents and apply; companies create a profile, post jobs and filter candidates; a hiring success team works the pipeline in a CRM.",
+      "tags": [
+        "marketplace",
+        "two-sided",
+        "supply",
+        "demand",
+        "UX",
+        "matching"
+      ],
+      "url": "https://joantoomas.github.io/cases/service/#market"
+    }
+  ]
+}
