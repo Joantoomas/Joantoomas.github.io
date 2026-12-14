@@ -355,3 +355,15 @@ if (from) {
     };
   }
 }
+
+// The AI answer card on the Home: its code loads when the browser is idle,
+// or at once if the visitor reaches for the card first.
+const ama = document.querySelector("#ama");
+if (ama) {
+  let loading;
+  const load = (openNow) => (loading ||= import("./ask.mjs")).then((m) => m.start(ama, { openNow, track }));
+  const eager = () => load(true);
+  ama.addEventListener("pointerdown", eager, { once: true });
+  ama.addEventListener("focusin", () => load(false), { once: true });
+  (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(() => load(false));
+}

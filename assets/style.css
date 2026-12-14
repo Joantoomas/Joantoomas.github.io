@@ -3846,3 +3846,265 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ab-cols h2{margin:9px 0 14px;font-size:clamp(28px,3vw,40px)}
 .ab-cols .timeline-row{gap:18px}
 @media (max-width:1080px){.proof.proof-five{grid-template-columns:1fr}.proof-five a,.proof-five a:first-child{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.proof-five a:last-child{border-bottom:0}.proof-five i{grid-column:2;margin-bottom:4px}.proof-five b{grid-column:1;grid-row:1 / 4;font-size:34px}.proof-five span,.proof-five small{grid-column:2;margin-top:0}.ab-cols{grid-template-columns:1fr;gap:0}}
+
+/* ── Ask me anything: the AI answer card on the Home ─────────────────────
+   Measures, colours and motion come from docs/ai-search-design/HANDOFF.md.
+   One element is both the resting card and the open panel: --p (0 → 1)
+   drives its shape, --pd the dots. Only clip-path and transforms change
+   while it opens, so the page never reflows mid-animation. */
+@property --Hl { syntax: "<length>"; inherits: true; initial-value: 540px; }
+.ama-slot { width: 416px; height: 144px; }
+.ama-gap { position: relative; height: 0; }
+.ama-gap.is-grow { transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ama.is-grow { transition: --Hl 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ama {
+  --p: 0; --pd: 0;
+  --cxl: calc(100cqw - 416px); --cyl: -178px; --cwl: 416px; --chl: 144px; --Hl: 540px; --rad: 14px;
+  --colx: calc(100cqw - 448px);
+  --kx: calc((100cqw - 480px) / 680); --ky: 1px; --ox1: 0px; --oy1: 0px;
+  --mx0: 14px; --my0: 8px; --mkx: 0.57px; --mky: 0.235px;
+  --tx0: 21px; --ty0: 20px; --tx1: var(--colx); --ty1: 24px;
+  --fx0: 20px; --fy0: 62px; --fw0: 374px; --fx1: var(--colx); --fy1: 66px; --fw1: 416px;
+  --gdx: 36px; --gdy: 24;
+  --up: max(0px, -1 * var(--cyl));
+  position: absolute; left: 0; top: 0; width: 100%; height: var(--Hl); z-index: 5;
+  container-type: inline-size; color: #f0efea; line-height: 1.2; letter-spacing: 0;
+}
+.ama-halo {
+  position: absolute; z-index: 0; pointer-events: none; border-radius: 18px;
+  left: calc(var(--cxl) * (1 - var(--p)) - 2px); top: calc(var(--cyl) * (1 - var(--p)) - 2px);
+  width: calc(var(--cwl) + (100cqw - var(--cwl)) * var(--p) + 4px);
+  height: calc(var(--chl) + (var(--Hl) - var(--chl)) * var(--p) + 4px);
+  background: linear-gradient(120deg, #a5b7df, #c9b1e8, #ebc9a8, #a5b7df); filter: blur(16px);
+  opacity: 0; animation: ama-halo-in 1s ease 2s both, ama-breathe 3.6s ease-in-out 3s infinite;
+}
+/* After the first opening there is no arrival to wait for: it breathes from where the open panel left it. */
+.ama.had-intro .ama-halo { animation: ama-breathe 3.6s ease-in-out -1.5s infinite; }
+.ama.is-open .ama-halo { opacity: 0.3; animation: none; }
+.ama.is-busy .ama-halo { opacity: 0.75; animation: ama-breathe-busy 1.4s ease-in-out infinite; }
+.ama-card { position: absolute; inset: 0; z-index: 1; }
+/* The box covers the resting card and the open panel; the clip picks the shape between them. */
+.ama-shell, .ama-in { position: absolute; left: 0; top: calc(-1 * var(--up)); width: 100%; height: calc(var(--Hl) + var(--up)); }
+.ama-shell {
+  background: #33363c;
+  clip-path: inset(calc(var(--cyl) * (1 - var(--p)) + var(--up)) calc((100% - var(--cwl) - var(--cxl)) * (1 - var(--p))) calc((var(--Hl) - var(--chl) - var(--cyl)) * (1 - var(--p))) calc(var(--cxl) * (1 - var(--p))) round var(--rad));
+}
+.ama-shell::before, .ama-in {
+  clip-path: inset(calc(var(--cyl) * (1 - var(--p)) + var(--up) + 1px) calc((100% - var(--cwl) - var(--cxl)) * (1 - var(--p)) + 1px) calc((var(--Hl) - var(--chl) - var(--cyl)) * (1 - var(--p)) + 1px) calc(var(--cxl) * (1 - var(--p)) + 1px) round max(0px, var(--rad) - 1px));
+}
+.ama-shell::before { content: ""; position: absolute; inset: 0; background: #1a1c1f; }
+.ama-o { position: absolute; left: 0; top: var(--up); width: 100%; height: var(--Hl); }
+.ama-map { position: absolute; left: 0; top: 0; width: calc(100cqw - 480px); height: 540px; }
+.ama-only { opacity: 0; transition: opacity 0.5s ease 0.45s; }
+.ama.is-open .ama-only { opacity: 1; }
+.ama-scan { --s0: -60; --s1: 660; position: absolute; top: 0; left: 0; width: calc(90 * var(--kx)); height: 540px; opacity: 0; pointer-events: none; background: linear-gradient(90deg, rgba(165, 183, 223, 0), rgba(165, 183, 223, 0.16), rgba(165, 183, 223, 0)); }
+.ama-sep { position: absolute; left: calc(100cqw - 480px); top: 0; width: 1px; height: var(--Hl); background: #2a2d32; transition-delay: 0.3s; }
+.ama-g {
+  position: absolute; left: 0; top: 0; font-size: 10px; letter-spacing: 0.16em; color: #8a8d94; white-space: nowrap; pointer-events: none;
+  transform: translate(calc(var(--ox1) + var(--x) * var(--kx) - var(--gdx)), calc(var(--oy1) + (var(--y) - var(--r) - var(--gdy)) * var(--ky)));
+}
+.ama-g.r { translate: -30% 0; }
+.ama-dot {
+  position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;
+  transform: translate(
+    calc((var(--cxl) + var(--mx0) + var(--x) * var(--mkx)) * (1 - var(--pd)) + (var(--ox1) + var(--x) * var(--kx)) * var(--pd)),
+    calc((var(--cyl) + var(--my0) + var(--y) * var(--mky)) * (1 - var(--pd)) + (var(--oy1) + var(--y) * var(--ky)) * var(--pd)));
+  opacity: 0.42; transition: opacity 0.6s ease;
+}
+.ama.is-open .ama-dot { opacity: 1; }
+.ama-dot b {
+  width: 6px; height: 6px; border-radius: 50%; background: #7a7f8a; opacity: 0.6; transform: scale(0.5);
+  transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.35s ease;
+  animation: ama-tw var(--d) ease-in-out var(--dl) infinite;
+}
+.ama.is-open .ama-dot b { transform: scale(1); }
+.ama.is-think .ama-scan { opacity: 1; animation: ama-scan 0.96s linear infinite; }
+.ama.is-think .ama-dot b { animation: ama-hit 0.96s linear calc((var(--x) - 50) / 720 * 0.96s) infinite; }
+/* With an answer: every dot steps back, and the cited ones give way to their numbered badge. */
+.ama.is-lit .ama-dot b { animation: none; opacity: 0.25; }
+.ama.is-lit .ama-dot.cited b { opacity: 0; }
+.ama-line { position: absolute; height: 1px; background: linear-gradient(90deg, rgba(165, 183, 223, 0.85), rgba(165, 183, 223, 0.2)); transform-origin: 0 50%; transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+.ama-mark {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #a5b7df; color: #121315; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 7px rgba(165, 183, 223, 0.16), 0 0 30px rgba(165, 183, 223, 0.9);
+  opacity: 0; scale: 0.3; transition: opacity 0.25s ease, scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none;
+}
+.ama-mlabel {
+  position: absolute; width: max-content; max-width: 250px; font-size: 12px; line-height: 16px; background: #24272b; border: 1px solid #3a3d44; border-radius: 5px; padding: 5px 9px;
+  opacity: 0; transition: opacity 0.2s ease; pointer-events: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.ama-mlabel b { color: #a5b7df; font-weight: 700; margin-right: 6px; }
+.ama-mark.on { opacity: 1; scale: 1; }
+.ama-mlabel.on { opacity: 1; }
+.ama.is-open.is-ready .ama-dot:hover b { background: #dce5f7; opacity: 1; transform: scale(2.2); animation: none; }
+.ama-tip {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 300px; font-size: 12px; line-height: 16px; background: #24272b; border: 1px solid #a5b7df; border-radius: 5px;
+  padding: 5px 9px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 2;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.ama-tip span { color: #a1a3aa; }
+.ama-hub { position: absolute; left: calc(100cqw - 489px); top: 261px; width: 18px; height: 18px; border-radius: 50%; background: #a5b7df; box-shadow: 0 0 26px rgba(165, 183, 223, 0.9); opacity: 0; transition: opacity 0.5s ease; }
+.ama.has-answer .ama-hub { opacity: 1; }
+.ama-note { position: absolute; left: 22px; top: calc(var(--Hl) - 30px); margin: 0; font-size: 11px; color: #8a8d94; white-space: nowrap; }
+.ama-title {
+  position: absolute; left: 0; top: 0; margin: 0; font-size: 22px; font-weight: 580; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap;
+  display: flex; align-items: center; gap: 10px;
+  transform: translate(calc((var(--cxl) + var(--tx0)) * (1 - var(--p)) + var(--tx1) * var(--p)), calc((var(--cyl) + var(--ty0)) * (1 - var(--p)) + var(--ty1) * var(--p)));
+}
+.ama-title::before { content: ""; position: absolute; z-index: -1; inset: -4px -8px; border-radius: 12px; background: #1a1c1f; box-shadow: 0 0 9px 7px #1a1c1f; opacity: calc(1 - var(--p)); }
+.ama-ai { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #a5b7df; border: 1px solid #34405c; border-radius: 99px; padding: 3px 8px 3px 6px; }
+.ama.is-busy .ama-ai svg { animation: ama-spin 1.4s linear infinite; }
+.ama-form {
+  position: absolute; z-index: 2; left: 0; top: 0; height: 60px; display: flex; gap: 10px; align-items: center;
+  background: #151618; border: 1px solid #3a3d44; border-radius: 7px; padding: 0 8px 0 16px; transition: border-color 0.4s ease;
+  width: calc(var(--fw0) * (1 - var(--p)) + var(--fw1) * var(--p));
+  transform: translate(calc((var(--cxl) + var(--fx0)) * (1 - var(--p)) + var(--fx1) * var(--p)), calc((var(--cyl) + var(--fy0)) * (1 - var(--p)) + var(--fy1) * var(--p)));
+}
+.ama.is-open .ama-form { border-color: #a5b7df; }
+.ama-form input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #f0efea; font-size: 16px; height: 44px; padding: 0; }
+.ama-form input { transition: opacity 1s ease; }
+.ama.is-pre .ama-form input { opacity: 0; transition-duration: 0.3s; }
+.ama.is-open .ama-form input { opacity: 1; transition: none; }
+.ama-form input::placeholder { color: #7d8088; opacity: 1; }
+.ama-form button { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 5px; background: #a5b7df; color: #121315; font-size: 18px; }
+.ama-sr { position: absolute; left: -9999px; }
+.ama-open { position: absolute; z-index: 3; left: var(--cxl); top: var(--cyl); width: var(--cwl); height: var(--chl); border-radius: 14px; }
+.ama-open:focus-visible { outline-offset: 3px; }
+.ama.is-open .ama-open { display: none; }
+.ama-close { position: absolute; z-index: 3; left: calc(100cqw - 104px); top: 16px; height: 36px; padding: 0 12px; font-size: 12px; border: 1px solid #3a3d44; color: #c9cbd0; border-radius: 5px; }
+.ama-close:hover { border-color: #6d7078; color: #f0efea; }
+.ama-col { position: absolute; left: var(--colx); top: 142px; width: 416px; height: calc(var(--Hl) - 156px); display: flex; flex-direction: column; }
+.ama-col > * { flex: 0 0 auto; }
+.ama-ready { display: flex; flex-direction: column; gap: 16px; }
+.ama-ready p { margin: 0; font-size: 15px; line-height: 24px; color: #c9cbd0; }
+.ama-taphint { display: none; }
+.ama-ready[hidden], .ama-asked[hidden], .ama-cta[hidden], .ama-caret[hidden] { display: none; }
+.ama-asked { display: flex; flex-direction: column; }
+.ama-trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.ama-trace li { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 17px; color: #8a8d94; opacity: 0.35; transition: opacity 0.3s ease; }
+.ama-trace i { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #3a3d44; }
+.ama-trace li.on { color: #c9cbd0; opacity: 1; }
+.ama-trace li.on i { background: #9fd3b0; }
+.ama-trace li.warn i { background: #e3c48a; }
+.ama-trace li.act i { background: #a5b7df; animation: ama-breathe-busy 0.9s ease-in-out infinite; }
+/* With an answer the trace folds into one small line under the card (.ama-kept), and the card,
+   the brightest thing in the panel, sits right under the question. ask.mjs glides it there. */
+.ama.is-lit .ama-trace { display: none; }
+.ama-kept { display: none; margin: 10px 0 0; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 16px; color: #8a8d94; }
+.ama.is-lit .ama-kept { display: flex; animation: ama-kept-in 0.3s ease 0.15s both; }
+.ama-kept i { flex: 0 0 auto; width: 6px; height: 6px; margin-top: 5px; border-radius: 50%; background: #9fd3b0; }
+.ama-kept.warn i { background: #e3c48a; }
+.ama-kept.act i { background: #a5b7df; animation: ama-breathe-busy 0.9s ease-in-out infinite; }
+.ama-ans {
+  margin-top: 14px; min-height: 222px; background: #212326; border: 1px solid #3a3d44; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  opacity: 0.3; transition: opacity 0.4s ease;
+}
+/* 275 px: the card fills the column of the 540 px panel, so the suggestions under it do not move. */
+.ama.is-lit .ama-ans { opacity: 1; margin-top: 0; min-height: 275px; }
+.ama-verdict { display: inline-block; font-size: 13px; font-weight: 700; line-height: 17px; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 4px; background: #24272b; color: #c9cbd0; border: 1px solid #3a3d44; }
+.ama-verdict[data-tone="yes"] { background: #1e2a22; color: #9fd3b0; border-color: #2f4537; }
+.ama-verdict[data-tone="partly"] { background: #2b2618; color: #e3c48a; border-color: #4a3f25; }
+.ama-verdict[data-tone="no"] { background: #2a1f1f; color: #e8a9a9; border-color: #4a3030; }
+.ama-verdict[data-tone="answer"] { background: #1e2330; color: #a5b7df; border-color: #34405c; }
+.ama-text { margin: 0; font-size: 17px; line-height: 26px; color: #f0efea; }
+.ama-caret { display: inline-block; width: 2px; height: 18px; margin-left: 3px; background: #a5b7df; vertical-align: -3px; animation: ama-blink 0.9s steps(1) infinite; }
+.ama-cta { margin-top: 6px; }
+.ama-cta a { display: inline-block; background: #f0efea; color: #121315; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.ama-sources { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 6px; }
+.ama-src { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 18px; color: #f0efea; opacity: 0; transition: opacity 0.4s ease; }
+.ama-src.on { opacity: 1; }
+.ama-src b { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 0.5px; border-radius: 50%; background: #a5b7df; color: #121315; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.ama-src em { font-style: normal; color: #a1a3aa; }
+.ama-src u { margin-left: auto; padding-left: 6px; text-decoration: none; color: #a5b7df; }
+.ama-src:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ama-try { font-size: 11px; letter-spacing: 0.14em; color: #8a8d94; }
+.ama-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ama-chip { font-size: 13px; border: 1px solid #3a3d44; color: #c9cbd0; border-radius: 99px; padding: 8px 13px; min-height: 36px; transition: border-color 0.2s, color 0.2s; }
+.ama-chip:hover, .ama-chip.on { border-color: #a5b7df; color: #f0efea; }
+.ama-chip.on { background: #24272b; }
+.ama-fine { margin-top: auto; font-size: 11px; line-height: 16px; color: #8a8d94; }
+.ama-fine a { color: #a5b7df; }
+.ama-fine a:hover { color: #c3d0ec; }
+@keyframes ama-halo-in { from { opacity: 0; } to { opacity: 0.12; } }
+@keyframes ama-breathe { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.35; } }
+@keyframes ama-breathe-busy { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+@keyframes ama-tw { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.95; } }
+@keyframes ama-blink { 50% { opacity: 0; } }
+@keyframes ama-kept-in { from { opacity: 0; } }
+@keyframes ama-scan { from { transform: translateX(calc(var(--ox1) + var(--s0) * var(--kx))); } to { transform: translateX(calc(var(--ox1) + var(--s1) * var(--kx))); } }
+@keyframes ama-hit { 0%, 40%, 100% { opacity: 0.6; transform: scale(1); background-color: #7a7f8a; } 9% { opacity: 1; transform: scale(1.9); background-color: #dce5f7; } }
+@keyframes ama-spin { to { transform: rotate(360deg); } }
+
+/* Stacked hero (tablet and mobile): the card is as wide as the column and
+   opens to the full screen. */
+@media (max-width: 1060px) {
+  .ama-slot { width: 100%; }
+  .ama {
+    --cxl: 0px; --cwl: 100cqw;
+    --kx: min(calc((100cqw - 42px) / 680), max(0.468px, calc((46dvh - 60px) / 540))); --ky: calc(var(--kx) * 0.98); --ox1: calc((100cqw - 680 * var(--kx)) / 2); --oy1: 126px;
+    --mxw: min(100cqw - 32px, 560px); --mxl: calc((100cqw - var(--mxw)) / 2);
+    --mx0: 10px; --mkx: calc((var(--cwl) - 24px) / 680);
+    --tx0: 18px; --ty0: 18px; --tx1: calc(var(--mxl) + 2px); --ty1: 18px;
+    --fx0: 16px; --fw0: calc(var(--cwl) - 32px); --fx1: var(--mxl); --fy1: 62px; --fw1: var(--mxw);
+    --gdx: 25px; --gdy: 30;
+  }
+  .ama.is-full { position: fixed; inset: 0; width: auto; height: auto; z-index: 60; --Hl: 100dvh; --rad: calc(14px * (1 - var(--p))); }
+  .ama.is-full .ama-halo { transition: opacity 0.4s ease; }
+  .ama.is-open .ama-halo { opacity: 0; animation: none; }
+  /* The opening comes in stages (animateFull in ask.mjs). First, for 150 ms, the halo lights. */
+  .ama.is-full.is-wind .ama-halo { opacity: 0.85; transition: opacity 0.15s ease-out; }
+  /* Then the dots fly group after group: each group reads its own progress. */
+  .ama-dot[data-g="0"] { --pd: var(--pd0, 0); } .ama-dot[data-g="1"] { --pd: var(--pd1, 0); } .ama-dot[data-g="2"] { --pd: var(--pd2, 0); } .ama-dot[data-g="3"] { --pd: var(--pd3, 0); }
+  .ama-dot[data-g="4"] { --pd: var(--pd4, 0); } .ama-dot[data-g="5"] { --pd: var(--pd5, 0); } .ama-dot[data-g="6"] { --pd: var(--pd6, 0); }
+  /* Last, from 1100 to 1400 ms, the group names and the text. Closing takes them away at once. */
+  .ama.is-full .ama-only { transition: opacity 0.15s ease; }
+  .ama.is-full.is-open .ama-only { transition: opacity 0.3s ease 1.1s; }
+  .ama.is-open .ama-shell { background: #1a1c1f; }
+  .ama-halo { filter: blur(14px); }
+  .ama-map { width: 100%; height: calc(126px + 540 * var(--ky) + 20px); }
+  .ama-scan { --s0: -139; --s1: 682; top: 126px; width: 70px; height: calc(540 * var(--ky) + 10px); background: linear-gradient(90deg, rgba(165, 183, 223, 0), rgba(165, 183, 223, 0.18), rgba(165, 183, 223, 0)); }
+  .ama-sep, .ama-note, .ama-tip, .ama-mlabel { display: none; }
+  .ama.is-think .ama-dot b { animation-delay: calc((var(--x) - 3) / 821 * 0.96s); }
+  .ama-mark { width: 20px; height: 20px; margin: -10px 0 0 -10px; box-shadow: 0 0 0 6px rgba(165, 183, 223, 0.16), 0 0 24px rgba(165, 183, 223, 0.9); }
+  /* The answer can be taller than the screen: the open panel scrolls as one page. */
+  .ama.is-full.is-open .ama-in { overflow-y: auto; overscroll-behavior: contain; }
+  .ama-g { font-size: 9px; letter-spacing: 0.14em; }
+  .ama-g.r { translate: -55% 0; }
+  /* A label the build moved off its neighbours' dots (placeLabels in askmap.mjs). */
+  .ama-g.mv { translate: calc(var(--la) * -100%) calc(var(--lv) * -100%); transform: translate(calc(var(--ox1) + var(--lx) * var(--kx)), calc(var(--oy1) + var(--ly) * var(--ky))); }
+  .ama-dot b { width: 5px; height: 5px; transform: scale(0.6); }
+  .ama-hub { left: calc(50cqw - 8px); top: calc(126px + 540 * var(--ky) + 2px); width: 16px; height: 16px; box-shadow: 0 0 22px rgba(165, 183, 223, 0.9); }
+  .ama-title { font-size: 21px; gap: 9px; }
+  .ama-form { height: 56px; gap: 8px; padding: 0 6px 0 14px; }
+  .ama-form button { width: 44px; height: 44px; }
+  .ama-close { left: calc(100cqw - 56px); top: 8px; width: 44px; height: 44px; padding: 0; border: 0; font-size: 16px; overflow: hidden; text-indent: -9999px; }
+  .ama-close::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-indent: 0; }
+  .ama.is-full .ama-close { position: fixed; border-radius: 50%; background: rgba(26, 28, 31, 0.88); }
+  .ama-col { left: var(--mxl); top: calc(126px + 540 * var(--ky) + 28px); width: var(--mxw); height: auto; min-height: calc(100dvh - 126px - 540 * var(--ky) - 28px); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .ama-trace { gap: 5px; }
+  .ama-trace li { gap: 9px; font-size: 12.5px; line-height: 16px; }
+  .ama-ans { margin-top: 12px; min-height: 216px; padding: 13px; gap: 7px; }
+  .ama.is-lit .ama-ans { min-height: 216px; }
+  .ama-text { line-height: 25px; }
+  .ama-src { gap: 8px; font-size: 12.5px; line-height: 20px; padding: 6px 0; }
+  .ama-src b { width: 16px; height: 16px; margin-top: 2px; }
+  .ama-src em { display: none; }
+  .ama-sources { gap: 0; margin-bottom: -6px; }
+  .ama-fine { padding-top: 14px; }
+  .ama-ready { gap: 14px; }
+  .ama-ready p { line-height: 23px; }
+  .ama-hoverhint { display: none; }
+  .ama-taphint { display: inline; }
+  .ama-chips { margin-top: 12px; }
+  .ama-chip { padding: 0 13px; height: 44px; }
+}
+@media (max-width: 860px) { .ama { --cyl: -170px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ama-halo, .ama-dot b, .ama-scan, .ama-caret, .ama-trace i, .ama-kept, .ama-kept i, .ama.is-busy .ama-ai svg { animation: none !important; }
+  .ama.is-think .ama-scan { opacity: 0; }
+  .ama-line, .ama-mark, .ama-mlabel, .ama.is-grow, .ama-gap.is-grow, .ama-ans { transition: none; }
+  .ama.is-full .ama-only, .ama.is-full.is-open .ama-only { transition: opacity 0.4s ease 0.4s; }
+  .ama-halo { opacity: 0.2; }
+  .ama-card { transition: opacity 0.25s ease; }
+  .ama.is-fading .ama-card, .ama.is-fading .ama-halo { opacity: 0; }
+}
