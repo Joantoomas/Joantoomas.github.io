@@ -3981,6 +3981,8 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama-ready { display: flex; flex-direction: column; gap: 16px; }
 .ama-ready p { margin: 0; font-size: 15px; line-height: 24px; color: #c9cbd0; }
 .ama-ready p b { font-weight: 600; color: #f0efea; }
+.ama-ready p a { color: #a5b7df; text-decoration: underline; text-decoration-color: #34405c; text-underline-offset: 3px; }
+.ama-ready p a:hover { color: #c3d0ec; text-decoration-color: currentColor; }
 .ama-taphint { display: none; }
 .ama-ready[hidden], .ama-asked[hidden], .ama-cta[hidden], .ama-caret[hidden], .ama-quote[hidden] { display: none; }
 .ama-asked { display: flex; flex-direction: column; }
