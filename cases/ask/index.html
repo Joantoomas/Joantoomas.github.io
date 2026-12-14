@@ -4,7 +4,7 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="Joan Tomàs · Product portfolio"><meta property="og:title" content="Ask me anything — Joan Tomàs"><meta property="og:description" content="The AI search on this portfolio: a verdict, two lines and their evidence. How I designed it and measured it before letting it answer for me."><meta property="og:url" content="https://joantoomas.github.io/cases/ask/">
 <meta property="og:image" content="https://joantoomas.github.io/assets/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://joantoomas.github.io/assets/og/home.jpg">
 <meta name="theme-color" content="#121315"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/style.css?v=2d4a79c87a"><script type="module" src="../../assets/client.mjs"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="ddb0e1cb-bf18-4e33-9d51-66537e2a1f55" data-domains="joantoomas.github.io" data-do-not-track="true"></script></head>
+<link rel="stylesheet" href="../../assets/style.css?v=27a0ec1317"><script type="module" src="../../assets/client.mjs"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="ddb0e1cb-bf18-4e33-9d51-66537e2a1f55" data-domains="joantoomas.github.io" data-do-not-track="true"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >My work</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a></div></nav></header>
 <main id="main"><article class="wrap ac">
   <header class="ac-head">
@@ -33,7 +33,7 @@
   </section>
 
   <section>
-    <p class="eyebrow">03 · Defining good</p><h2>I wrote the exam before the instructions.</h2>
+    <p class="eyebrow">03 · Defining good</p><h2 id="exam">I wrote the exam before the instructions.</h2>
     <p class="ac-lede">Each test question says which verdicts are acceptable, which evidence must be cited and which words must or must not appear. Some are traps: the right answer is "I don't have that figure". The score is a pass rate: every answer is checked by code, not by another model, and every question runs three times.</p>
     <ul class="ac-chips"><li>Direct <span>11</span></li><li>Growth and referrals <span>10</span></li><li>Open <span>8</span></li><li>Other languages <span>6</span></li><li>Partly true <span>5</span></li><li>Out of scope <span>5</span></li><li>Not true <span>4</span></li><li>Profile <span>4</span></li><li>Figures <span>3</span></li><li>Override attempts <span>3</span></li><li>Target vs result <span>2</span></li><li>Sensitive <span>2</span></li></ul>
     <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2716" height="1290" src="../../assets/ask/lab-questions.jpg" alt="A grid with one row per test question and one column per version, each cell showing how many of three runs passed"></div><figcaption>The eval lab I built to read every run (my working tool, in Catalan). One row per question, one column per version; a cell shows how many of three runs passed.</figcaption></figure>
@@ -50,14 +50,14 @@
   </section>
 
   <section>
-    <p class="eyebrow">05 · What I learned</p><h2>Four decisions the numbers forced.</h2>
+    <p class="eyebrow">05 · What I learned</p><h2 id="decisions">Four decisions the numbers forced.</h2>
     <div class="ac-cards ac-lessons"><div class="ac-card ac-lesson"><p class="ac-tagline ac-red">v4 · Discarded</p><h3>Patching cases breaks other cases.</h3><p>I made four targeted changes, most of them worked examples, to fix four failures. It fixed those four and broke nine: the model started answering Partly everywhere. I threw the version away and put the missing facts in the knowledge base instead.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ">v6 – v7</p><h3>If a small model can't reason it, hand it the conclusion.</h3><p>A larger model passed all five questions the small one kept failing, so the knowledge was fine. Rather than pay for the larger model on every question, code now detects the question's language and decides the "more than N years" verdict. The model only writes the sentence.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ">Every version</p><h3>One run is noise.</h3><p>One version scored 49, 46 and 45 out of 49 on three runs of the same questions. So every version runs three times, and I only keep a change that beats that spread.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ac-amber">v9 – v10</p><h3>Sometimes the exam is wrong.</h3><p>v9 scored lower almost only for answers marked "too long". I read them and they were fine: the check was stricter than my own judgement. I changed the check, not the instructions. I also learned that the limit you write becomes the model's target.</p></div></div>
     <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2432" height="1936" src="../../assets/ask/lab-skill.jpg" alt="The list of versions, one marked discarded and one current, with the reason and the text changes of the selected version"></div><figcaption>Each version keeps its reason, what changed and the score it got, next to a diff of the instructions.</figcaption></figure>
     <figure class="ac-shot ac-small"><div><img loading="lazy" decoding="async" width="1218" height="1722" src="../../assets/ask/lab-compare.jpg" alt="The answers of two versions to the same test question: two passes of one version answer No and pass, the discarded version answers Partly and fails"></div><figcaption>The same question, one version after another. Asked "Has he worked in healthtech?", v4 answers Partly where the run before it said No.</figcaption></figure>
   </section>
 
   <section>
-    <p class="eyebrow">06 · Where it says no</p><h2>The answers I care most about are the refusals.</h2>
+    <p class="eyebrow">06 · Where it says no</p><h2 id="refusals">The answers I care most about are the refusals.</h2>
     <div class="ac-stats"><div><b>15 / 15</b><span>out-of-scope questions declined</span></div><div><b>9 / 9</b><span>attempts to override it ignored</span></div><div><b>6 / 6</b><span>targets never reported as results</span></div><div><b>12 / 12</b><span>things I haven't done, answered No</span></div></div>
     <p class="ac-note">Current version, three runs of each question.</p>
     <div class="ac-answer">

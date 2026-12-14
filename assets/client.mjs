@@ -145,6 +145,31 @@ if (db) {
   addEventListener("hashchange", fromHash);
   fromHash();
 }
+// AI page: four things to open, one panel at a time. ai/#ask, #evals… opens that one.
+const aiTabs = [...document.querySelectorAll("[data-ai]")];
+if (aiTabs.length) {
+  const show = (id, focus) => {
+    for (const tab of aiTabs) {
+      const on = tab.dataset.ai === id;
+      tab.classList.toggle("active", on);
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.querySelector("#ai-panel-" + tab.dataset.ai).hidden = !on;
+      if (on && focus) tab.focus();
+    }
+  };
+  aiTabs.forEach((tab, i) => {
+    tab.onclick = () => { show(tab.dataset.ai); track("Click", { page: "AI", where: "Pick one", what: tab.dataset.ai, to: "", path: `AI › Pick one › ${tab.dataset.ai}` }); };
+    tab.onkeydown = (e) => {
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) show(aiTabs[(i + step + aiTabs.length) % aiTabs.length].dataset.ai, true);
+    };
+  });
+  const fromHash = () => { if (aiTabs.some((t) => t.dataset.ai === location.hash.slice(1))) show(location.hash.slice(1)); };
+  addEventListener("hashchange", fromHash);
+  show(aiTabs[0].dataset.ai);
+  fromHash();
+}
 const copy = document.querySelector("#copy");
 if (copy)
   copy.onclick = async () => {

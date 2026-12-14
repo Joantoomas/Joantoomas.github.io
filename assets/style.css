@@ -4279,8 +4279,30 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
   .db-filters .filter { white-space: nowrap; flex: none; }
   .db-q { flex: 1 1 auto; }
 }
-/* AI tab */
-.ai-proof { margin-bottom: 34px; }
-.ai-page .nm-packwrap, .ai-page > .feature { margin-bottom: 22px; }
-.ai-ways .measure-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 760px) { .ai-ways .measure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* AI tab: four things to pick from, one panel open, and every AI piece under them. */
+.ai-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ai-tab { text-align: left; padding: 16px 18px 17px; border: 1px solid var(--line); border-radius: 12px; background: #17191c; color: var(--muted); cursor: pointer; transition: border-color 0.2s, background 0.2s; min-width: 0; }
+.ai-tab small { display: block; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 9px; }
+.ai-tab b { display: block; font-size: 20px; font-weight: 580; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+.ai-tab span { display: block; font-size: 13px; line-height: 1.4; margin-top: 6px; }
+.ai-tab:hover { border-color: #4a4e57; }
+.ai-tab.active { border-color: var(--accent); background: linear-gradient(180deg, #a5b7df1c, #a5b7df08); }
+.ai-tab.active small { color: var(--accent); }
+.ai-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ai-panel .nm-packwrap { margin-bottom: 0; min-height: 500px; }
+.ai-facts { list-style: none; margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 7px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 38ch; }
+.ai-facts b { color: var(--text); font-weight: 600; margin-right: 7px; }
+.ac-feature .nm-packcopy p:has(+ .ai-facts) { margin-bottom: 18px; }
+.ai-cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.ai-evals .ac-feature-shot img { aspect-ratio: 1800 / 1000; object-fit: cover; object-position: top left; }
+.ai-agents { background: var(--surface); }
+.ai-json { margin: 0; max-height: 340px; overflow: hidden; border-radius: 12px; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.ai-pieces .sectionhead { align-items: end; }
+@media (max-width: 900px) {
+  .ai-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ai-tab { padding: 13px 14px 14px; }
+  .ai-tab b { font-size: 17px; }
+  .ai-tab span { font-size: 12.5px; }
+  .ai-panel .nm-packwrap { min-height: 0; }
+  .ai-pieces .sectionhead { flex-direction: column; align-items: start; gap: 6px; }
+}
