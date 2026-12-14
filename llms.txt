@@ -1,0 +1,34 @@
+# Joan Tomàs Ambròs
+
+> Joan Tomàs Ambròs, product manager, former co-founder and aerospace engineer in Barcelona. Strategy, experiments and AI products, with the real work behind each result.
+
+The whole public profile is available as structured data: 89 entries (11 case studies, 40 knowledge entries and 38 facts), each with a link to its evidence. Read it instead of guessing from the pages.
+
+## Structured profile
+
+- [Profile as JSON](https://joantoomas.github.io/assets/profile.json): every case study, knowledge entry and fact
+- [For agents](https://joantoomas.github.io/agents/): the same profile, readable in a browser
+
+## Pages
+
+- [My work](https://joantoomas.github.io/work/): All the work of Joan Tomàs in one place: Truvi's guest business, a company-wide strategy, a VC-backed startup, a marketplace and the products he builds on his own.
+- [AI](https://joantoomas.github.io/ai/): AI products Joan Tomàs designs, builds and tests himself: Nimpo, an AI coach in closed beta, the AI search on this site and the evals behind both.
+- [About](https://joantoomas.github.io/about/): Joan Tomàs Ambròs: product manager, former co-founder and CPO, aerospace engineer. Career, how he measures and background.
+
+## Case studies
+
+- [Ask me anything](https://joantoomas.github.io/cases/ask/): The AI search on this portfolio: a verdict, two lines and their evidence. How I designed it and measured it before letting it answer for me.
+- [Two D2C ecommerce brands, one worked](https://joantoomas.github.io/cases/d2c/): Launching two D2C ecommerce brands with my own money: about €18,000 in revenue at a 3.0 return on ad spend, and where I learned paid media.
+- [Drunkimeter](https://joantoomas.github.io/cases/drunk/): A drink tracker for nights out, and the project where I went from no-code to a native app with real-time shared sessions.
+- [How good is an AI-written path?](https://joantoomas.github.io/cases/evals/): A blind eval system for Nimpo's AI coach, with a control group and quality, cost and time limits.
+- [Owning Truvi's guest business](https://joantoomas.github.io/cases/growth/): Leading the B2C vertical of a B2B2C SaaS: from a revenue line nobody was measuring to 30% of company revenue.
+- [Nimpo](https://joantoomas.github.io/cases/nimpo/): An app that turns any goal into one small mission a day, written by an AI coach. Built end to end with AI agents.
+- [Co-founding Nuwe](https://joantoomas.github.io/cases/nuwe/): A gamified playground for developers and a way for companies to hire them. Two years as co-founder and CPO, testing business models until one held. €1M raised.
+- [Prioritising on the metric tree](https://joantoomas.github.io/cases/prio/): Every initiative hangs off a branch of the metric tree, which turns its uplift into revenue. Effort turns that into an order.
+- [Growing a two-sided marketplace](https://joantoomas.github.io/cases/service/): A logistics marketplace for couriers and companies: a candidate-flow rebuild that lifted courier conversion by 41%, a plan for how to grow and a landing page for clients.
+- [Defining a company-wide strategy](https://joantoomas.github.io/cases/strategy/): Connecting business vision, financial objectives and cross-functional execution in a company-wide strategy for 2025–26.
+- [Triella](https://joantoomas.github.io/cases/triella/): A zero-to-one experiment: can three strangers have a great time over a beer? Demand research, a liquidity model, a matching model and a Flutter app.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/joantomas/)
