@@ -4004,7 +4004,7 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama.is-lit .ama-ans { opacity: 1; margin-top: 0; min-height: 275px; }
 .ama-verdict { display: inline-block; font-size: 13px; font-weight: 700; line-height: 17px; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 4px; background: #24272b; color: #c9cbd0; border: 1px solid #3a3d44; }
 .ama-verdict[data-tone="yes"] { background: #1e2a22; color: #9fd3b0; border-color: #2f4537; }
-.ama-verdict[data-tone="partly"] { background: #2b2618; color: #e3c48a; border-color: #4a3f25; }
+.ama-verdict[data-tone="partly"] { background: #1c2928; color: #8fd0c4; border-color: #2d4542; }
 .ama-verdict[data-tone="no"] { background: #2a1f1f; color: #e8a9a9; border-color: #4a3030; }
 .ama-verdict[data-tone="answer"] { background: #1e2330; color: #a5b7df; border-color: #34405c; }
 .ama-text { margin: 0; font-size: 17px; line-height: 26px; color: #f0efea; }

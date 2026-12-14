@@ -23,7 +23,7 @@ const root = new URL("../", import.meta.url);
 
 // A question as the page compares it: lower case, no punctuation (askKey in askmap.mjs).
 const askKey = (q) => String(q).toLowerCase().replace(/[^\p{L}\p{N}+ ]/gu, " ").replace(/\s+/g, " ").trim();
-const VERDICTS = { yes: "YES", partly: "PARTLY", no: "NO", answer: "ANSWER" };
+const VERDICTS = { yes: "YES", partly: "YES, IN PART", no: "NO", answer: "ANSWER" };
 
 // A cubic-bezier curve as a function of time (0 → 1).
 const curve = (x1, y1, x2, y2) => {
@@ -328,7 +328,7 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     }
     if (!VERDICTS[out.verdict])
       return {
-        kind: "none", label: "NOT IN MY WORK", tone: "partly", cites: [], cta: true, text: out.answer, startAt: 300, arrive: [],
+        kind: "none", label: "NOT IN MY WORK", tone: "none", cites: [], cta: true, text: out.answer, startAt: 300, arrive: [],
         kept: `Read all ${total} entries · nothing to cite: I say so instead of guessing`, state: "warn",
       };
     return {

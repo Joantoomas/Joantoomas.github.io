@@ -4,7 +4,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Joan Tomàs · Product portfolio"><meta property="og:title" content="For agents — Joan Tomàs"><meta property="og:description" content="A structured, machine-readable profile of Joan Tomàs: case studies and knowledge entries, each linked to its evidence."><meta property="og:url" content="https://joantoomas.github.io/agents/">
 <meta property="og:image" content="https://joantoomas.github.io/assets/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://joantoomas.github.io/assets/og/home.jpg">
 <meta name="theme-color" content="#121315"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=6c2fcdcc70"><script type="module" src="../assets/client.mjs"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="ddb0e1cb-bf18-4e33-9d51-66537e2a1f55" data-domains="joantoomas.github.io" data-do-not-track="true"></script></head>
+<link rel="stylesheet" href="../assets/style.css?v=cf8f13845e"><script type="module" src="../assets/client.mjs"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="ddb0e1cb-bf18-4e33-9d51-66537e2a1f55" data-domains="joantoomas.github.io" data-do-not-track="true"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../work/" >My work</a><a href="../personal/" >My projects</a><a href="../about/" >About</a></div></nav></header>
 <main id="main"><div class="wrap"><div class="pagehead"><div class="eyebrow">For agents</div><h1>Structured profile.</h1>
    <p>11 case studies and 40 knowledge entries (decisions, experiments, results and learnings), each with a link to its evidence.</p>
@@ -15,6 +15,32 @@
   &quot;location&quot;: &quot;Barcelona&quot;,
   &quot;contact&quot;: &quot;https://www.linkedin.com/in/joantomas/&quot;,
   &quot;projects&quot;: [
+    {
+      &quot;id&quot;: &quot;ask&quot;,
+      &quot;name&quot;: &quot;Ask me anything&quot;,
+      &quot;company&quot;: &quot;Independent&quot;,
+      &quot;role&quot;: &quot;Creator: product, design and evals&quot;,
+      &quot;type&quot;: &quot;Personal&quot;,
+      &quot;tags&quot;: [
+        &quot;AI&quot;,
+        &quot;AI evals&quot;,
+        &quot;Product decisions&quot;
+      ],
+      &quot;keywords&quot;: [
+        &quot;ai search&quot;,
+        &quot;ask me anything&quot;,
+        &quot;llm&quot;,
+        &quot;prompt&quot;,
+        &quot;instructions&quot;,
+        &quot;refusal&quot;,
+        &quot;verdict&quot;
+      ],
+      &quot;context&quot;: &quot;A recruiter gives a portfolio about thirty seconds and arrives with a checklist. My answers were spread across the case studies. I wanted them one question away, without an AI that flatters me.&quot;,
+      &quot;approach&quot;: &quot;A screening question gets its verdict first (Yes, Yes in part, No or Not in my work), then two lines in my voice and their sources. My whole public profile fits in the prompt, so a small model reads all of it for every question, with no retrieval layer. Code drops any source that does not exist and decides the few verdicts the model gets wrong. I wrote the test questions before the instructions: every answer is checked by code and every question runs three times.&quot;,
+      &quot;outcome&quot;: &quot;After eleven versions of the instructions, the current one passes 62.3 of 63 test questions on average over three runs, including every out-of-scope question, every attempt to override it and every target-versus-result trap. These are scores on my own questions: one run through the live backend passed 62 of 63, and no recruiter has asked it anything yet.&quot;,
+      &quot;evidence&quot;: &quot;Eval runs of 14 December 2026 with Claude Haiku through my coding agent, and one run through the live backend; every answer checked by code. Cost per question is an estimate at API list price.&quot;,
+      &quot;url&quot;: &quot;https://joantoomas.github.io/cases/ask/#evidence&quot;
+    },
     {
       &quot;id&quot;: &quot;d2c&quot;,
       &quot;name&quot;: &quot;Two D2C ecommerce brands, one worked&quot;,
