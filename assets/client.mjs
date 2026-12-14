@@ -114,6 +114,37 @@ for (const button of document.querySelectorAll("[data-pcf]")) {
     });
   };
 }
+// My work: the cases as a small database. A kind chip and the search box narrow it together.
+// work/#ai, #founder… opens it already filtered.
+const db = document.querySelector(".db");
+if (db) {
+  const items = [...db.querySelectorAll(".db-item")], chips = [...db.querySelectorAll("[data-dbf]")];
+  const q = db.querySelector(".db-q"), count = db.querySelector(".db-count"), empty = db.querySelector(".db-empty");
+  let kind = "All";
+  const apply = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const item of items) {
+      const ok = (kind === "All" || item.dataset.kinds.split(" ").includes(kind)) && words.every((w) => item.dataset.find.includes(w));
+      item.hidden = !ok;
+      n += ok;
+    }
+    for (const chip of chips) {
+      chip.classList.toggle("active", chip.dataset.dbf === kind);
+      chip.setAttribute("aria-pressed", String(chip.dataset.dbf === kind));
+    }
+    count.textContent = n === items.length ? `${n} projects` : `${n} of ${items.length}`;
+    empty.hidden = n > 0;
+  };
+  for (const chip of chips) chip.onclick = () => { kind = chip.dataset.dbf; apply(); };
+  q.oninput = apply;
+  const fromHash = () => {
+    const hit = chips.find((c) => c.dataset.dbf.toLowerCase() === location.hash.slice(1));
+    if (hit) { kind = hit.dataset.dbf; apply(); }
+  };
+  addEventListener("hashchange", fromHash);
+  fromHash();
+}
 const copy = document.querySelector("#copy");
 if (copy)
   copy.onclick = async () => {
@@ -339,7 +370,7 @@ const from = (() => {
 })();
 if (from) {
   const rest = from.pathname.slice(root.pathname.length).replace(/index\.html$/, "");
-  const names = { "": "home", "work/": "my work", "personal/": "my projects", "ai/": "AI", "about/": "about", "agents/": "agents" };
+  const names = { "": "home", "work/": "my work", "ai/": "AI", "about/": "about", "agents/": "agents" };
   let moved = false;
   addEventListener("hashchange", () => (moved = true));
   for (const a of document.querySelectorAll("a.back")) {
