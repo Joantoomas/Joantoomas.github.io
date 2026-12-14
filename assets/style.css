@@ -3974,6 +3974,10 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama-open { position: absolute; z-index: 3; left: var(--cxl); top: var(--cyl); width: var(--cwl); height: var(--chl); border-radius: 14px; }
 .ama-open:focus-visible { outline-offset: 3px; }
 .ama.is-open .ama-open { display: none; }
+/* Closed, the box still spans the whole open panel, invisibly. Only the resting card takes
+   clicks, so the hero links and the figures underneath stay clickable. */
+.ama:not(.is-open) { pointer-events: none; }
+.ama:not(.is-open) .ama-open { pointer-events: auto; }
 .ama-close { position: absolute; z-index: 3; left: calc(100cqw - 104px); top: 16px; height: 36px; padding: 0 12px; font-size: 12px; border: 1px solid #3a3d44; color: #c9cbd0; border-radius: 5px; }
 .ama-close:hover { border-color: #6d7078; color: #f0efea; }
 .ama-col { position: absolute; left: var(--colx); top: 142px; width: 416px; height: calc(var(--Hl) - 156px); display: flex; flex-direction: column; }
