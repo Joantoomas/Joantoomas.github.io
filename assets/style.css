@@ -3794,3 +3794,38 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .nw-realvis img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
 .nm-notion { display: block; }
 .nm-notion img { background: #191919; }
+
+/* Nuwe: referral that worked inside the model map, clients, growth chapter */
+.nw-col:not(.nw-win) .nw-model.nw-ok b{text-decoration:none}
+.nw-model.nw-ok{border-color:#566b8c}
+.nw-model.nw-ok i{color:var(--accent)}
+.nw-clients{margin-top:14px;padding:18px 20px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.nw-clients ul{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;margin:12px 0 0;padding:0}
+.nw-clients li{font-size:17px;font-weight:650;letter-spacing:-.01em;padding:9px 16px;border-radius:999px;background:#232c3a;border:1px solid #3a4659}
+.nw-growth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.nw-acq{padding:22px;border-radius:12px;background:#293549;border:1px solid var(--accent)}
+.nw-acq>b{display:block;font-size:54px;line-height:1;letter-spacing:-.04em;margin-top:14px}
+.nw-acq>span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.nw-acq ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:20px 0 0;padding:0}
+.nw-acq li{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid #566b8c}
+.nw-refs{display:grid;gap:12px}
+.nw-ref{padding:18px 20px;border-radius:12px;background:#1c222d;border:1px solid #3a4659}
+.nw-refflow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.nw-refflow span{flex:1;padding:13px 14px;border-radius:9px;background:#232c3a;border:1px solid #3a4659;font-size:15px;line-height:1.35}
+.nw-refflow b{color:var(--accent)}
+.nw-refflow i{font-style:normal;color:#607494}
+.nw-ref>p:last-child{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+@media (max-width:760px){.nw-growth{grid-template-columns:1fr}.nw-refflow{flex-direction:column;align-items:stretch}.nw-refflow i{transform:rotate(90deg);text-align:center}.nw-clients li{font-size:15px;padding:7px 13px}}
+
+/* Truvi: two-card row. Nimpo: referral loop under the engagement mechanics */
+.tv-learn.tv-two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.nm-v-ref{margin-top:18px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.nm-v-ref ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:12px 0 0;padding:0;counter-reset:ref}
+.nm-v-ref li{counter-increment:ref;position:relative;padding:14px 14px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.nm-v-ref li:before{content:counter(ref,decimal-leading-zero);display:block;font-size:11px;font-weight:700;color:var(--c);margin-bottom:6px}
+.nm-v-ref li:not(:last-child):after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.55;z-index:1}
+.nm-v-ref b{display:block;font-size:15px;line-height:1.25}
+.nm-v-ref li span{display:block;font-size:12.5px;line-height:1.45;opacity:.75;margin-top:4px}
+.nm-v-ref small{display:block;margin-top:12px;font-size:12px;opacity:.65}
+@media (max-width:900px){.nm-v-ref ol{grid-template-columns:1fr 1fr}.nm-v-ref li:after{display:none}}
+@media (max-width:760px){.tv-learn.tv-two{grid-template-columns:1fr}.nm-v-ref ol{grid-template-columns:1fr}}
