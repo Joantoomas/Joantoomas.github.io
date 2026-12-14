@@ -66,7 +66,7 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     for (let sib = el.nextElementSibling; sib; sib = sib.nextElementSibling)
       if (!/^(SCRIPT|STYLE)$/.test(sib.tagName)) after.push(sib);
 
-  let p = 0, pd = 0, open = false, raf = 0, isFull = false, backTo = null, entries = null, panelH = PANEL_H;
+  let p = 0, pd = 0, open = false, typing = false, raf = 0, isFull = false, backTo = null, entries = null, panelH = PANEL_H;
   // On full screen every group of dots has its own progress (--pd0, --pd1…), so they can leave one after another.
   let pdg = new Array(1 + Math.max(...[...ama.querySelectorAll(".ama-dot")].map((d) => +d.dataset.g))).fill(0);
   const setAll = (v) => { p = pd = v; pdg.fill(v); };
@@ -194,7 +194,8 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     closeBtn.hidden = false;
     col.inert = false;
     input.tabIndex = 0; submit.tabIndex = 0;
-    input.placeholder = "Ask me anything…";
+    // Open, the field keeps typing its example questions; without them it shows a plain hint.
+    if (!typing) input.placeholder = "Ask me anything…";
     // On a phone or tablet the keyboard waits until the field is touched.
     (isFull || touch.matches ? closeBtn : input).focus({ preventScroll: true });
     loadEntries();
@@ -532,11 +533,11 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
   });
 
 
-  // At rest, example questions type themselves into the field.
+  // Example questions type themselves into the field, at rest and open (they show while it is empty).
   // They start INTRO_MS after load: the field's own hint fades out, they fade in.
   let k = 0, n = 0;
   const type = () => {
-    if (open || document.hidden) return;
+    if (document.hidden) return;
     const text = examples[k];
     if (n < text.length + TYPE_HOLD) n++;
     else { k = (k + 1) % examples.length; n = 0; }
@@ -546,8 +547,9 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     setTimeout(() => {
       if (!open) ama.classList.add("is-pre");
       setTimeout(() => {
-        if (!open) input.placeholder = "";
+        input.placeholder = "";
         ama.classList.remove("is-pre");
+        typing = true;
         setInterval(type, TYPE_MS);
       }, 300);
     }, Math.max(0, INTRO_MS - 300 - performance.now()));

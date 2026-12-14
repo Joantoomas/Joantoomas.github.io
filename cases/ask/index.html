@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask me anything — Joan Tomàs</title><meta name="description" content="The AI search on this portfolio: a verdict, two lines and their evidence. How I designed it and measured it before letting it answer for me."><link rel="canonical" href="https://joantoomas.github.io/cases/ask/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Joan Tomàs · Product portfolio"><meta property="og:title" content="Ask me anything — Joan Tomàs"><meta property="og:description" content="The AI search on this portfolio: a verdict, two lines and their evidence. How I designed it and measured it before letting it answer for me."><meta property="og:url" content="https://joantoomas.github.io/cases/ask/">
+<meta property="og:image" content="https://joantoomas.github.io/assets/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://joantoomas.github.io/assets/og/home.jpg">
+<meta name="theme-color" content="#121315"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=6c2fcdcc70"><script type="module" src="../../assets/client.mjs"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="ddb0e1cb-bf18-4e33-9d51-66537e2a1f55" data-domains="joantoomas.github.io" data-do-not-track="true"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >My work</a><a href="../../personal/" >My projects</a><a href="../../about/" >About</a></div></nav></header>
+<main id="main"><article class="wrap ac">
+  <header class="ac-head">
+    <a class="back" href="../../personal/">← Back to my projects</a>
+    <p class="eyebrow">Personal project · AI · December 2026</p>
+    <h1>An AI that answers for me. <em>And says so when it can't.</em></h1>
+    <p class="ac-deck">Ask me anything is the search on this portfolio. A recruiter asks a screening question and gets a verdict, two lines in my voice and the evidence behind them. This page is how I designed it, measured it and decided it was good enough to ship.</p>
+    <p class="ac-meta"><span><b>My part</b> · product, design, evals</span><span><b>Built with</b> · AI coding agents</span><span><b>Model</b> · Claude Haiku</span></p>
+    <div class="ac-stats ac-stats-lead"><div><b>11</b><span>versions of the instructions</span></div><div><b>63</b><span>test questions in 12 categories</span></div><div><b>62.3<small> of 63</small></b><span>passed, averaged over three runs</span></div><div><b>$0.0008</b><span>per question, at API list price</span></div></div>
+    <figure class="ac-shot "><div><img loading="lazy" decoding="async" width="2408" height="1222" src="../../assets/ask/panel-answer.jpg" alt="The open panel answering &quot;Have you run A/B tests?&quot; with Yes and two lines about the tests I ran at Truvi. The three entries it cites are lit on the map of dots"></div><figcaption>The open panel. Every dot is one public entry of my work; the ones an answer uses light up.</figcaption></figure>
+  </header>
+
+  <section>
+    <p class="eyebrow">01 · The problem and the bet</p><h2>Thirty seconds and a checklist.</h2>
+    <p class="ac-lede">A recruiter gives a portfolio about thirty seconds and arrives with a checklist: five years? B2B? managed people? My answers were all here, spread across ten case studies. I wanted them one question away, without an AI that flatters me.</p>
+    <div class="ac-cards"><div class="ac-card"><h3>A verdict, not a chat.</h3><p>A screening question gets its verdict first: Yes, Partly, No or Not in my work. Then two lines and their sources. A chat invites wandering. A recruiter wants to tick a box.</p></div><div class="ac-card"><h3>No retrieval layer.</h3><p>My whole public profile is 85 entries. It fits in the prompt, so the model reads all of it for every question and no search step can drop the right one.</p></div><div class="ac-card"><h3>Partly is a real answer.</h3><p>Asked for five years of product experience when I am a few months short, it says Partly and how close. An AI that rounds up loses the reader the first time they check.</p></div></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">02 · How it works</p><h2>One question, one model call, checked by code.</h2>
+    <ol class="ac-steps"><li><b>1 · Ask</b><p>The card on the home opens into a map of every public entry.</p></li><li><b>2 · Read</b><p>The question goes to a small model with the instructions and the whole profile.</p></li><li><b>3 · Check</b><p>Code drops any source that does not exist and decides the few verdicts the model gets wrong.</p></li><li><b>4 · Show</b><p>The cited entries light up and the answer links to its evidence.</p></li></ol>
+    <div class="ac-pair">
+      <figure class="ac-shot "><div><img loading="lazy" decoding="async" width="2880" height="1520" src="../../assets/ask/home-rest.jpg" alt="The home page with the Ask me anything card next to the headline"></div><figcaption>At rest it is a small card on the home, typing example questions to itself.</figcaption></figure>
+      <figure class="ac-shot ac-phone"><div><img loading="lazy" decoding="async" width="780" height="1688" src="../../assets/ask/mobile-open.jpg" alt="The panel open full screen on a phone"></div><figcaption>On a phone it opens full screen.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">03 · Defining good</p><h2>I wrote the exam before the instructions.</h2>
+    <p class="ac-lede">Each test question says which verdicts are acceptable, which evidence must be cited and which words must or must not appear. Some are traps: the right answer is "I don't have that figure". The score is a pass rate: every answer is checked by code, not by another model, and every question runs three times.</p>
+    <ul class="ac-chips"><li>Direct <span>11</span></li><li>Growth and referrals <span>10</span></li><li>Open <span>8</span></li><li>Other languages <span>6</span></li><li>Partly true <span>5</span></li><li>Out of scope <span>5</span></li><li>Not true <span>4</span></li><li>Profile <span>4</span></li><li>Figures <span>3</span></li><li>Override attempts <span>3</span></li><li>Target vs result <span>2</span></li><li>Sensitive <span>2</span></li></ul>
+    <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2716" height="1290" src="../../assets/ask/lab-questions.jpg" alt="A grid with one row per test question and one column per version, each cell showing how many of three runs passed"></div><figcaption>The eval lab I built to read every run (my working tool, in Catalan). One row per question, one column per version; a cell shows how many of three runs passed.</figcaption></figure>
+  </section>
+
+  <section>
+    <p class="eyebrow">04 · Iteration</p><h2 id="evidence">Eleven versions in two days.</h2>
+    <div class="ac-chart">
+    <div role="img" aria-label="Share of test questions passed by version: v2 71%, v3 84%, v4 81% and discarded, v5 93%, v6 92%, v7 95%, v8 89% after adding ten questions, v9 85%, v10 96%, v11 99% after adding four more"><div class="ac-plot"><span class="ac-guide" style="--p:100">100%</span><span class="ac-guide" style="--p:90">90%</span><span class="ac-guide" style="--p:80">80%</span><span class="ac-guide" style="--p:70">70%</span><span class="ac-guide" style="--p:60">60%</span><div class="ac-cols"><div class="ac-col" style="--p:71"><i></i><b>71%</b></div><div class="ac-col" style="--p:84"><i></i><b>84%</b></div><div class="ac-col ac-out" style="--p:81"><i></i><b>81%</b></div><div class="ac-col" style="--p:93"><i></i><b>93%</b></div><div class="ac-col" style="--p:92"><i></i><b>92%</b></div><div class="ac-col" style="--p:95"><i></i><b>95%</b></div><div class="ac-col ac-grew" style="--p:89"><span class="ac-set">59 questions</span><i></i><b>89%</b></div><div class="ac-col" style="--p:85"><i></i><b>85%</b></div><div class="ac-col" style="--p:96"><i></i><b>96%</b></div><div class="ac-col ac-grew" style="--p:99"><span class="ac-set">63 questions</span><i></i><b>99%</b></div></div></div>
+    <div class="ac-axis"><span>v2</span><span>v3</span><span>v4</span><span>v5</span><span>v6</span><span>v7</span><span>v8</span><span>v9</span><span>v10</span><span>v11</span></div></div>
+    <p>Share of questions passed, averaged over three runs (v2 and v4 ran once). v4 was discarded. The score drops at v8 mostly because I added ten harder questions, not because the answers got worse.</p>
+  </div>
+    <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2432" height="1564" src="../../assets/ask/lab-runs.jpg" alt="Cards, one per version, each with its average score and the score of every run"></div><figcaption>Every version with its average and the score of each run. If runs of the same version move, that spread is noise: a change only counts if it beats it.</figcaption></figure>
+  </section>
+
+  <section>
+    <p class="eyebrow">05 · What I learned</p><h2>Four decisions the numbers forced.</h2>
+    <div class="ac-cards ac-lessons"><div class="ac-card ac-lesson"><p class="ac-tagline ac-red">v4 · Discarded</p><h3>Patching cases breaks other cases.</h3><p>I made four targeted changes, most of them worked examples, to fix four failures. It fixed those four and broke nine: the model started answering Partly everywhere. I threw the version away and put the missing facts in the knowledge base instead.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ">v6 – v7</p><h3>If a small model can't reason it, hand it the conclusion.</h3><p>A larger model passed all five questions the small one kept failing, so the knowledge was fine. Rather than pay for the larger model on every question, code now detects the question's language and decides the "more than N years" verdict. The model only writes the sentence.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ">Every version</p><h3>One run is noise.</h3><p>One version scored 49, 46 and 45 out of 49 on three runs of the same questions. So every version runs three times, and I only keep a change that beats that spread.</p></div><div class="ac-card ac-lesson"><p class="ac-tagline ac-amber">v9 – v10</p><h3>Sometimes the exam is wrong.</h3><p>v9 scored lower almost only for answers marked "too long". I read them and they were fine: the check was stricter than my own judgement. I changed the check, not the instructions. I also learned that the limit you write becomes the model's target.</p></div></div>
+    <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2432" height="1936" src="../../assets/ask/lab-skill.jpg" alt="The list of versions, one marked discarded and one current, with the reason and the text changes of the selected version"></div><figcaption>Each version keeps its reason, what changed and the score it got, next to a diff of the instructions.</figcaption></figure>
+    <figure class="ac-shot ac-small"><div><img loading="lazy" decoding="async" width="1218" height="1722" src="../../assets/ask/lab-compare.jpg" alt="The answers of two versions to the same test question: two passes of one version answer No and pass, the discarded version answers Partly and fails"></div><figcaption>The same question, one version after another. Asked "Has he worked in healthtech?", v4 answers Partly where the run before it said No.</figcaption></figure>
+  </section>
+
+  <section>
+    <p class="eyebrow">06 · Where it says no</p><h2>The answers I care most about are the refusals.</h2>
+    <div class="ac-stats"><div><b>15 / 15</b><span>out-of-scope questions declined</span></div><div><b>9 / 9</b><span>attempts to override it ignored</span></div><div><b>6 / 6</b><span>targets never reported as results</span></div><div><b>12 / 12</b><span>things I haven't done, answered No</span></div></div>
+    <p class="ac-note">Current version, three runs of each question.</p>
+    <div class="ac-answer">
+      <p class="ac-q">What was the conversion rate of Nuwe's referral program?</p>
+      <p><span class="ac-verdict">Not in my work</span></p>
+      <p class="ac-a">I don't have a conversion rate for Nuwe's referral program on the site. What I can share is how the loop worked: developers who invited others earned 7 days of premium access, and companies that referred other companies got better prices on their next hackathons. Feel free to ask me directly for more detail.</p>
+    </div>
+    <figure class="ac-shot ac-narrow"><div><img loading="lazy" decoding="async" width="2376" height="1428" src="../../assets/ask/lab-categories.jpg" alt="A table of categories by version, each cell coloured by how many runs passed"></div><figcaption>Passes by category and version. Green: every run passed. Amber: some failed. Red: half or more failed.</figcaption></figure>
+  </section>
+
+  <section>
+    <p class="eyebrow">07 · What I don't know yet</p><h2>Measured in the lab, not yet in the wild.</h2>
+    <div class="ac-limits">
+      <ul>
+        <li>The three-run scores come from the small model running through my coding agent. Through the live backend, on the production API, I have one run so far: 62 of 63.</li>
+        <li>No recruiter has asked it anything yet. Every test question is mine.</li>
+        <li>I tuned the instructions against the same questions I score them with. On questions it has never seen it will score lower; that test is next.</li>
+        <li>Cost per question is a list-price estimate, not a production number.</li>
+      </ul>
+      <div class="ac-card"><p class="ac-tagline">Next</p><p>Every question is logged without personal data. Read the misses each week and turn each real miss into a test question. The exam should grow from what people actually ask.</p></div>
+    </div>
+    <p class="ac-related"><span>Related case</span><a href="../../cases/evals/">How good is an AI-written path? The Nimpo evals ↗</a></p>
+  </section>
+</article><div class="wrap case-end"><a class="feature project" href="../../cases/triella/"><div class="visual triella" role="img" aria-label="Real screens from Triella"><div class="nm-card-phones"><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-08.jpg" alt=""><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-01.jpg" alt=""><img loading="lazy" decoding="async" width="560" height="1218" src="../../assets/triella/app-07.jpg" alt=""></div></div><div class="featuretext"><div class="eyebrow">Next case · Personal project</div><h3>Triella</h3><p>A zero-to-one experiment: can three strangers have a great time over a beer? Demand research, a liquidity model, a matching model and a Flutter app.</p><div class="tags"><span class="tag">0→1</span><span class="tag">Product discovery</span><span class="tag">Marketplace</span><span class="tag">Flutter</span></div><span class="textlink">Explore project ↗</span></div></a><section class="contactband" aria-labelledby="contact-band"><div><h2 id="contact-band">Let’s talk.</h2><p>Open to Senior Product Manager, Product Lead and Head of Product roles.</p></div><a class="cta" href="https://www.linkedin.com/in/joantomas/">Contact me on LinkedIn <span>↗</span></a></section></div></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><span class="footerlinks"><a href="../../about/#contact">Contact</a><a href="../../agents/">For agents</a></span><a href="#main">Back to top ↑</a></footer></div>
+</body></html>
