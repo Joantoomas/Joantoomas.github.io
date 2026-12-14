@@ -3829,3 +3829,20 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .nm-v-ref small{display:block;margin-top:12px;font-size:12px;opacity:.65}
 @media (max-width:900px){.nm-v-ref ol{grid-template-columns:1fr 1fr}.nm-v-ref li:after{display:none}}
 @media (max-width:760px){.tv-learn.tv-two{grid-template-columns:1fr}.nm-v-ref ol{grid-template-columns:1fr}}
+
+/* About: who I am, five product contexts with a result in each, then the CV */
+.ab-head{padding-bottom:26px}
+.ab-lead{max-width:34em!important;font-size:clamp(18px,1.75vw,23px)!important;line-height:1.42;letter-spacing:-.012em;color:var(--muted)}
+.ab-lead em{font-style:normal;color:var(--text)}
+.ab-page h2 em{font-style:normal;color:var(--muted)}
+.ab-rangesec{padding-top:34px}
+.ab-rangesec .sectionhead{margin-bottom:30px}
+.proof.proof-five{grid-template-columns:repeat(5,1fr);margin:0}
+.proof-five a{padding:22px 20px 20px}
+.proof-five i{display:block;font-style:normal;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:var(--muted);margin-bottom:16px}
+.proof-five b{font-size:clamp(30px,3.3vw,46px)}
+.proof-five span{font-size:13.5px}
+.ab-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;margin-bottom:76px}
+.ab-cols h2{margin:9px 0 14px;font-size:clamp(28px,3vw,40px)}
+.ab-cols .timeline-row{gap:18px}
+@media (max-width:1080px){.proof.proof-five{grid-template-columns:1fr}.proof-five a,.proof-five a:first-child{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:center;padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.proof-five a:last-child{border-bottom:0}.proof-five i{grid-column:2;margin-bottom:4px}.proof-five b{grid-column:1;grid-row:1 / 4;font-size:34px}.proof-five span,.proof-five small{grid-column:2;margin-top:0}.ab-cols{grid-template-columns:1fr;gap:0}}
