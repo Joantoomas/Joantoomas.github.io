@@ -274,6 +274,7 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
   const steps = [...asked.querySelectorAll(".ama-trace li")];
   const ans = asked.querySelector(".ama-ans"), pill = asked.querySelector(".ama-verdict");
   const typed = asked.querySelector(".ama-typed"), caret = asked.querySelector(".ama-caret"), live = asked.querySelector(".ama-live");
+  const quote = asked.querySelector(".ama-quote");
   const cta = asked.querySelector(".ama-cta"), sources = asked.querySelector(".ama-sources"), kept = asked.querySelector(".ama-kept");
   const chipsBox = col.querySelector(".ama-chips"), chips = [...chipsBox.querySelectorAll(".ama-chip")], fine = col.querySelector(".ama-fine");
   const lines = ama.querySelector(".ama-lines"), marks = ama.querySelector(".ama-marks"), hub = ama.querySelector(".ama-hub");
@@ -329,10 +330,12 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     if (!VERDICTS[out.verdict])
       return {
         kind: "none", label: "NOT IN MY WORK", tone: "none", cites: [], cta: true, text: out.answer, startAt: 300, arrive: [],
-        kept: `Read all ${total} entries · nothing to cite: I say so instead of guessing`, state: "warn",
+        kept: `Read all ${total} entries · nothing to cite: it says so instead of guessing`, state: "warn",
       };
     return {
       kind: "answer", label: VERDICTS[out.verdict], tone: out.verdict, cites, cta: false, text: out.answer,
+      // My own sentence behind the answer, when the engine found one in the entries it cites.
+      quote: out.quote && at.has(out.quoteFrom) ? { text: out.quote, from: entries[at.get(out.quoteFrom)] } : null,
       // The text waits for the first line to reach the node; each source for its own.
       startAt: n ? CITE_MARK + CITE_LINE : 300, arrive: cites.map((_, k) => k * CITE_GAP + CITE_MARK + CITE_LINE),
       kept: `Read all ${total} entries · kept ${n} · ` + (n ? `writing only from ${n === 1 ? "that one" : "those"}…` : "writing…"), state: "act",
@@ -430,11 +433,13 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     lines.replaceChildren(); marks.replaceChildren();
     asked.hidden = true; readyBox.hidden = false;
     ans.style.minHeight = ""; typed.textContent = ""; live.textContent = ""; sources.replaceChildren(); cta.hidden = true; caret.hidden = true;
+    quote.hidden = true; quote.classList.remove("on");
     keep("", "");
     if (open) ama.classList.add("is-ready");
   }
 
-  function run(q, suggested) {
+  // from: the chip that asked it (its kind and label), or nothing when the visitor typed it.
+  function run(q, suggested, from) {
     q = q.trim().slice(0, 400);
     if (!q) return;
     reset();
@@ -452,12 +457,15 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     input.value = q.slice(0, nq);
     if (isFull || touch.matches) input.blur();
     if (isFull) scroller.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });
-    track("Ask", { from: suggested ? "suggestion" : "typed" });
+    // Analytics get the site's own labels only: a typed question is never sent there.
+    const how = from ? from.dataset.kind : "Typed", what = from ? from.textContent : "(typed)";
+    track("Ask", { from: suggested ? "suggestion" : "typed", how, what, path: `${how} › ${what}` });
 
     const finish = () => {
       clearInterval(clock);
       typed.textContent = v.text; caret.hidden = true;
       for (const s of sources.children) s.classList.add("on");
+      quote.classList.add("on");
       if (v.after) keep(v.after, "");
       ama.classList.remove("is-busy");
     };
@@ -484,7 +492,15 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
         v.cites.forEach((i, n) => { if (!still) dots[i].firstChild.style.transitionDelay = n * CITE_GAP + "ms"; dots[i].classList.add("cited"); });
         keep(v.kept, v.state);
         pill.textContent = v.label; pill.dataset.tone = v.tone;
-        cta.hidden = !v.cta;
+        // Every answer ends with the way to the real me: a button when there is nothing to cite, a quiet link otherwise.
+        cta.hidden = false; cta.classList.toggle("soft", !v.cta);
+        cta.firstChild.textContent = v.cta ? "Ask me directly ↗" : "Ask me this directly ↗";
+        quote.hidden = !v.quote;
+        if (v.quote) {
+          quote.children[1].textContent = "“" + v.quote.text + "”";
+          Object.assign(quote.children[2], { href: new URL(v.quote.from.link, root), textContent: "From " + v.quote.from.title + " ↗" });
+        }
+        track("Ask result", { result: v.label, how, path: `${how} › ${v.label}` });
         sources.replaceChildren(...v.cites.map((i, n) => {
           const a = el("a", "ama-src"), text = el("span", "", entries[i].title + " ");
           a.href = new URL(entries[i].link, root);
@@ -492,7 +508,7 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
           a.append(el("b", "", n + 1), text, el("u", "", "↗"));
           return a;
         }));
-        live.textContent = v.label + ". " + v.text;
+        live.textContent = v.label + ". " + v.text + (v.quote ? " In my own words: " + v.quote.text : "");
         fit(v.text);
         if (!still)
           moved.forEach((e, i) => {
@@ -523,7 +539,7 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
     event.preventDefault();
     if (input.value.trim()) run(input.value, false); else input.focus();
   });
-  for (const chip of chips) chip.addEventListener("click", () => run(chip.dataset.q, true));
+  for (const chip of chips) chip.addEventListener("click", () => run(chip.dataset.q, true, chip));
   // The badges and lines follow the dots when the window changes size.
   let resized = 0;
   addEventListener("resize", () => {

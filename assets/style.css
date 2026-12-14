@@ -3954,6 +3954,8 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 }
 .ama-title::before { content: ""; position: absolute; z-index: -1; inset: -4px -8px; border-radius: 12px; background: #1a1c1f; box-shadow: 0 0 9px 7px #1a1c1f; opacity: calc(1 - var(--p)); }
 .ama-ai { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #a5b7df; border: 1px solid #34405c; border-radius: 99px; padding: 3px 8px 3px 6px; }
+/* The maker's mark: the AI is not a plugin, I built it. */
+.ama-ai i { font-style: normal; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; color: #c9cbd0; }
 .ama.is-busy .ama-ai svg { animation: ama-spin 1.4s linear infinite; }
 .ama-form {
   position: absolute; z-index: 2; left: 0; top: 0; height: 60px; display: flex; gap: 10px; align-items: center;
@@ -3978,8 +3980,9 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama-col > * { flex: 0 0 auto; }
 .ama-ready { display: flex; flex-direction: column; gap: 16px; }
 .ama-ready p { margin: 0; font-size: 15px; line-height: 24px; color: #c9cbd0; }
+.ama-ready p b { font-weight: 600; color: #f0efea; }
 .ama-taphint { display: none; }
-.ama-ready[hidden], .ama-asked[hidden], .ama-cta[hidden], .ama-caret[hidden] { display: none; }
+.ama-ready[hidden], .ama-asked[hidden], .ama-cta[hidden], .ama-caret[hidden], .ama-quote[hidden] { display: none; }
 .ama-asked { display: flex; flex-direction: column; }
 .ama-trace { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
 .ama-trace li { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 17px; color: #8a8d94; opacity: 0.35; transition: opacity 0.3s ease; }
@@ -4009,7 +4012,17 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama-verdict[data-tone="answer"] { background: #1e2330; color: #a5b7df; border-color: #34405c; }
 .ama-text { margin: 0; font-size: 17px; line-height: 26px; color: #f0efea; }
 .ama-caret { display: inline-block; width: 2px; height: 18px; margin-left: 3px; background: #a5b7df; vertical-align: -3px; animation: ama-blink 0.9s steps(1) infinite; }
+/* The answer speaks about me; this is the one place I speak: a sentence of mine, word for word. */
+.ama-quote { margin: 2px 0 0; padding: 1px 0 1px 12px; border-left: 2px solid #a5b7df; opacity: 0; transition: opacity 0.5s ease; }
+.ama-quote.on { opacity: 1; }
+.ama-quote span { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #a5b7df; margin-bottom: 3px; }
+.ama-quote p { margin: 0; font-size: 14px; line-height: 21px; font-style: italic; color: #dcdcd8; }
+.ama-quote a { display: inline-block; margin-top: 3px; font-size: 11.5px; line-height: 16px; color: #8a8d94; }
+.ama-quote a:hover { color: #c3d0ec; }
 .ama-cta { margin-top: 6px; }
+.ama-cta.soft { order: 5; margin-top: 2px; }
+.ama-cta.soft a { background: none; color: #a5b7df; padding: 0; font-size: 13px; font-weight: 500; }
+.ama-cta.soft a:hover { color: #c3d0ec; }
 .ama-cta a { display: inline-block; background: #f0efea; color: #121315; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; }
 .ama-sources { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 6px; }
 .ama-src { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 18px; color: #f0efea; opacity: 0; transition: opacity 0.4s ease; }
@@ -4023,6 +4036,11 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 .ama-chip { font-size: 13px; border: 1px solid #3a3d44; color: #c9cbd0; border-radius: 99px; padding: 8px 13px; min-height: 36px; transition: border-color 0.2s, color 0.2s; }
 .ama-chip:hover, .ama-chip.on { border-color: #a5b7df; color: #f0efea; }
 .ama-chip.on { background: #24272b; }
+/* Questions meant to catch it out, under the suggestions; they leave once a question is asked. */
+.ama-trick { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ama-trick span { flex: 0 0 100%; font-size: 11px; letter-spacing: 0.14em; color: #8a8d94; }
+.ama-trick .ama-chip { border-style: dashed; }
+.ama-asked:not([hidden]) ~ .ama-chips .ama-trick { display: none; }
 .ama-fine { margin-top: auto; font-size: 11px; line-height: 16px; color: #8a8d94; }
 .ama-fine a { color: #a5b7df; }
 .ama-fine a:hover { color: #c3d0ec; }
@@ -4103,7 +4121,7 @@ a.art-doc:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0;
 @media (prefers-reduced-motion: reduce) {
   .ama-halo, .ama-dot b, .ama-scan, .ama-caret, .ama-trace i, .ama-kept, .ama-kept i, .ama.is-busy .ama-ai svg { animation: none !important; }
   .ama.is-think .ama-scan { opacity: 0; }
-  .ama-line, .ama-mark, .ama-mlabel, .ama.is-grow, .ama-gap.is-grow, .ama-ans { transition: none; }
+  .ama-line, .ama-mark, .ama-mlabel, .ama.is-grow, .ama-gap.is-grow, .ama-ans, .ama-quote { transition: none; }
   .ama.is-full .ama-only, .ama.is-full.is-open .ama-only { transition: opacity 0.4s ease 0.4s; }
   .ama-halo { opacity: 0.2; }
   .ama-card { transition: opacity 0.25s ease; }
