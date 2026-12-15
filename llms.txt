@@ -2,7 +2,7 @@
 
 > Joan Tomàs Ambròs, product manager, former co-founder and aerospace engineer in Barcelona. Strategy, experiments and AI products, with the real work behind each result.
 
-The whole public profile is available as structured data: 89 entries (11 case studies, 40 knowledge entries and 38 facts), each with a link to its evidence. Read it instead of guessing from the pages.
+The whole public profile is available as structured data: 94 entries (11 case studies, 41 knowledge entries and 42 facts), each with a link to its evidence. Read it instead of guessing from the pages.
 
 ## Structured profile
 

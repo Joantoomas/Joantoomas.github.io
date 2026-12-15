@@ -317,7 +317,8 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
   // What the panel shows for a result: the label, the text, the cited dots and the three lines of the trace.
   function view(out) {
     const at = new Map(entries.map((e, i) => [e.id, i]));
-    const cites = (out.evidence || []).map((id) => at.get(id)).filter((i) => i !== undefined).slice(0, 3), n = cites.length;
+    // Up to five sources: an overview answer covers several companies (skill v14).
+    const cites = (out.evidence || []).map((id) => at.get(id)).filter((i) => i !== undefined).slice(0, 5), n = cites.length;
     if (out.failed) {
       const limit = out.failed === "limit";
       return {
@@ -378,9 +379,12 @@ export function start(ama, { openNow = false, track = () => {} } = {}) {
       }
       const mark = el("span", "ama-mark", n + 1), label = el("span", "ama-mlabel", entries[i].title);
       Object.assign(mark.style, { left: x + "px", top: y + "px" });
-      marks.append(mark, label);
+      // On the map the first three carry their title. A fourth and a fifth source (overview
+      // answers) show only their number: the list beside the answer names them all.
+      const named = n < 3;
+      marks.append(mark, ...(named ? [label] : []));
       badges.push({ left: x - 15, top: y - 15, w: 30, h: 30 });
-      if (!isFull) {
+      if (!isFull && named) {
         label.style.maxWidth = Math.min(250, Math.floor(mapW / 2) - 30) + "px";
         labels.push({ label, n, x, y, w: label.offsetWidth, h: label.offsetHeight });
       }

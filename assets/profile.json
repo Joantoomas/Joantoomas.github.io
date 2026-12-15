@@ -580,7 +580,7 @@
       "caseName": "Owning Truvi's guest business",
       "company": "Truvi",
       "title": "B2C revenue +47% year on year, 30% of company revenue",
-      "text": "B2C revenue grew 47% year on year and the guest vertical reached 30% of total company revenue. Business and team outcomes, not individual attribution.",
+      "text": "B2C revenue grew 47% year on year and the guest vertical reached 30% of total company revenue. The guest business was a line of several hundred thousand euros a month; the exact figures are not public. Business and team outcomes, not individual attribution.",
       "tags": [
         "growth",
         "revenue",
@@ -789,6 +789,24 @@
         "marketplace",
         "monetization",
         "employer branding"
+      ],
+      "url": "https://joantoomas.github.io/cases/nuwe/#traction"
+    },
+    {
+      "id": "nuwe-revenue",
+      "kind": "Result",
+      "case": "nuwe",
+      "caseName": "Co-founding Nuwe",
+      "company": "Nuwe",
+      "title": "About €400,000 in revenue in two years",
+      "text": "Nuwe's revenue while Joan was there, in 2021 and 2022, was about €400,000. Companies paid between €5,000 and €30,000 for each hackathon. A company result.",
+      "tags": [
+        "revenue",
+        "sales",
+        "pricing",
+        "B2B",
+        "traction",
+        "numbers"
       ],
       "url": "https://joantoomas.github.io/cases/nuwe/#traction"
     },
@@ -1097,7 +1115,19 @@
     {
       "id": "fact-leaving-truvi",
       "title": "Leaving Truvi",
-      "text": "His time at Truvi ended alongside a company restructuring. Joan decided his next step was to build products on his own, from zero and with AI, which he is doing with Nimpo.",
+      "text": "Joan left Truvi in May 2025 by his own choice. A company restructuring changed how product worked. He was offered a strategy role to stay; it was not the product job he wanted, so he left. Looking back, he says he could have given it a try. After time off, his next step was to build products on his own, from zero and with AI, which he is doing with Nimpo.",
+      "url": "https://joantoomas.github.io/about/"
+    },
+    {
+      "id": "fact-job-changes",
+      "title": "Why he changed jobs",
+      "text": "It looks like more moves than it is. Of Joan's five stops before Nimpo, two were companies he started (Peacefalls and Nuwe), and his first job, in automotive, ended when COVID hit the industry. He has left two employers, Service Club Delivery and Truvi, both by his own choice. He left Nuwe in December 2022 after two years of building it from zero as a co-founder: he was burned out and he stepped back. Service Club Delivery was an early-stage startup still looking for product–market fit. In seven months he rebuilt the courier funnel, which converted 41% better, but it was not a place where product could do its job; when he got the chance to join Truvi, he moved straight there. At Truvi he led the guest business, which grew 47% year on year. Then a restructuring changed how product worked. He was offered a strategy role to stay; it was not the product job he wanted, so he left. Looking back, he says he could have given it a try. After that he took time off: six months travelling, then caring for a family member. He came back by building Nimpo. What he wants now is to stay: one company, for years, where product is done well.",
+      "url": "https://joantoomas.github.io/about/"
+    },
+    {
+      "id": "fact-cpo-to-pm",
+      "title": "From CPO to Product Manager",
+      "text": "The title got smaller; the job got bigger. As CPO at Nuwe, Joan was the co-founder in charge of product at an early startup, where he managed four people. At Truvi, as a Product Manager, he owned a business line that reached 30% of the company's revenue, led a full squad and wrote the company-wide strategy. After being a founder, he wanted to do product inside a company with customers and revenue at scale. That job is called Product Manager.",
       "url": "https://joantoomas.github.io/about/"
     },
     {
@@ -1105,6 +1135,12 @@
       "title": "Product leadership",
       "text": "Joan's most senior product role was co-founder and Chief Product Officer at Nuwe (Jan 2021 – Dec 2022): the top product role in the startup, the equivalent of a Head of Product, though not with that title. He led product for the whole company and managed four people.",
       "url": "https://joantoomas.github.io/cases/nuwe/"
+    },
+    {
+      "id": "fact-achievements",
+      "title": "His main achievements",
+      "text": "Joan's main achievements, most important first. At Truvi, the guest business he led grew B2C revenue 47% year on year and reached 30% of the company's revenue (a team result of the vertical he led). At Nuwe, the startup he co-founded, the company raised about €1M in venture funding and made about €400,000 in revenue in his two years there (company results). At Service Club Delivery, rebuilding the courier funnel improved its conversion by 41%. With Nimpo, he built a consumer AI app end to end with AI agents, now in closed beta. Earlier, his own D2C brand, Peacefalls, reached a 3.0 return on ad spend.",
+      "url": "https://joantoomas.github.io/about/"
     },
     {
       "id": "fact-truvi-best-result",
@@ -1156,8 +1192,14 @@
     },
     {
       "id": "fact-adaptability",
-      "title": "Adaptability: five product contexts, a result in each",
+      "title": "Adaptability, what defines him most: five product contexts, a result in each",
       "text": "What defines me most is how fast I adapt. I have worked in five product contexts in less than five years of product work, with a result in each: D2C ecommerce (Peacefalls, 3.0 return on ad spend), a VC-backed startup (Nuwe, co-founder and CPO, about €1M raised), a two-sided logistics marketplace (Service Club Delivery, +41% courier funnel conversion), a B2B2C SaaS scale-up (Truvi, +47% B2C revenue year on year, a team result of the vertical I led) and a consumer AI product (Nimpo, built end to end with AI agents). Before product I studied aerospace engineering and worked as a project manager in automotive. I do my best work where product owns the outcome: the problem, the bet and the result.",
+      "url": "https://joantoomas.github.io/about/"
+    },
+    {
+      "id": "fact-working-with-people",
+      "title": "How he works with people",
+      "text": "Joan works very close to people: his team, and everyone around it. He talks a lot with every department, and people end up trusting him. He is not a natural salesman, and a first pitch is not where he shines. Where he is strong is once people work with him: things run smoothly, conversations are honest, and he can talk openly with anyone in the company. At Truvi that meant working directly with the CEO, the CTO, the Head of Product and the data team, and writing the company-wide strategy with the Head of Data.",
       "url": "https://joantoomas.github.io/about/"
     },
     {
