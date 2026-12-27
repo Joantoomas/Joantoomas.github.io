@@ -901,6 +901,45 @@
       "url": "https://joantoomas.github.io/cases/nimpo/#pingo"
     },
     {
+      "id": "nimpo-growth-loop",
+      "kind": "Method",
+      "case": "nimpo",
+      "caseName": "Nimpo",
+      "company": "Independent",
+      "title": "A growth loop built on moments of pride",
+      "text": "Nimpo's growth loop puts each invite at a moment when a person is proud of something, because nobody invites a friend to an app: they show a win. Sharing a finished mission, sharing a milestone trophy and inviting from the friends ranking are live. Offering a streak with a friend at a 3-day streak is next. A witness who needs no app and a weekly card are ideas, not built. An invite counts only when the friend finishes their first mission. Loop strength is invites per person times the share of invited friends who finish mission 1; it multiplies retention, so it comes after the habit works. Nimpo is in closed beta: there are no results yet.",
+      "tags": [
+        "growth",
+        "growth loop",
+        "referral",
+        "virality",
+        "invites",
+        "retention",
+        "activation",
+        "consumer"
+      ],
+      "url": "https://joantoomas.github.io/cases/nimpo/#engagement"
+    },
+    {
+      "id": "nimpo-app-map",
+      "kind": "Product",
+      "case": "nimpo",
+      "caseName": "Nimpo",
+      "company": "Independent",
+      "title": "90 screens in 8 zones, on a map rebuilt from the code",
+      "text": "Nimpo has 90 screens in 8 zones: creating the path (23 screens), the day to day (19), the end of a milestone (11), the end of a path (5), streak and coming back (7), friends (9), awards, profile and settings (11) and edge cases (5). A quarter of all screens come before the first mission. I keep one map with every screen and the ways to move between them; it is rebuilt from the code, so it stays true as the app changes.",
+      "tags": [
+        "product scope",
+        "app",
+        "screens",
+        "information architecture",
+        "UX",
+        "mobile",
+        "documentation"
+      ],
+      "url": "https://joantoomas.github.io/cases/nimpo/#built"
+    },
+    {
       "id": "evals-decision",
       "kind": "Decision",
       "case": "evals",

@@ -10,9 +10,9 @@
 <main id="main"><div class="wrap"><div class="pagehead"><div class="eyebrow">For agents</div><h1>Built to be read by AI agents.</h1>
    <p>If you ask an AI about me, it should not have to guess from a web layout. So this site publishes the same work twice: as pages for people, and as data for agents.</p></div>
    <section class="ag"><div class="sectionhead"><h2>What an agent gets today.</h2><span class="muted">Five things, all live on this site.</span></div>
-    <ol class="ag-list"><li><span class="ag-n">1</span><div class="ag-what"><h3>A signpost</h3><small>llms.txt</small></div><div class="ag-text"><p>A plain-text file at the root of the site, following llms.txt, a proposed convention for telling AI models what a site holds. It says who I am, lists every page and case study, and points to the data file.</p><a class="textlink" href="../llms.txt">Open llms.txt ↗</a></div></li><li><span class="ag-n">2</span><div class="ag-what"><h3>The whole profile as data</h3><small>profile.json</small></div><div class="ag-text"><p>94 public entries in one file: 11 case studies, 41 knowledge entries (decisions, experiments, results and learnings) and 42 facts. Each one links to the page that shows the evidence, so an answer can be checked.</p><a class="textlink" href="../assets/profile.json">Open profile.json ↗</a></div></li><li><span class="ag-n">3</span><div class="ag-what"><h3>A pointer on every page</h3><small>link tag</small></div><div class="ag-text"><p>Every page carries a machine-readable link to that file in its header, so an agent that lands anywhere on the site can find the data.</p><code>&lt;link rel=&quot;alternate&quot; type=&quot;application/json&quot; href=&quot;…/assets/profile.json&quot;&gt;</code></div></li><li><span class="ag-n">4</span><div class="ag-what"><h3>Pages that read without a browser</h3><small>plain HTML</small></div><div class="ag-text"><p>Every page is built ahead of time as plain HTML. The text is in the file itself, not loaded by scripts afterwards, so an agent that fetches a page gets its full text.</p></div></li><li><span class="ag-n">5</span><div class="ag-what"><h3>A map and an identity</h3><small>robots.txt · sitemap · schema.org</small></div><div class="ag-text"><p>robots.txt lets every crawler and agent read every page, and points to a sitemap that lists them all. The Home and About pages also describe me in schema.org format (name, role, city and LinkedIn), the vocabulary search engines and agents share.</p><a class="textlink" href="../sitemap.xml">Open sitemap.xml ↗</a></div></li></ol>
+    <ol class="ag-list"><li><span class="ag-n">1</span><div class="ag-what"><h3>A signpost</h3><small>llms.txt</small></div><div class="ag-text"><p>A plain-text file at the root of the site, following llms.txt, a proposed convention for telling AI models what a site holds. It says who I am, lists every page and case study, and points to the data file.</p><a class="textlink" href="../llms.txt">Open llms.txt ↗</a></div></li><li><span class="ag-n">2</span><div class="ag-what"><h3>The whole profile as data</h3><small>profile.json</small></div><div class="ag-text"><p>96 public entries in one file: 11 case studies, 43 knowledge entries (decisions, experiments, results and learnings) and 42 facts. Each one links to the page that shows the evidence, so an answer can be checked.</p><a class="textlink" href="../assets/profile.json">Open profile.json ↗</a></div></li><li><span class="ag-n">3</span><div class="ag-what"><h3>A pointer on every page</h3><small>link tag</small></div><div class="ag-text"><p>Every page carries a machine-readable link to that file in its header, so an agent that lands anywhere on the site can find the data.</p><code>&lt;link rel=&quot;alternate&quot; type=&quot;application/json&quot; href=&quot;…/assets/profile.json&quot;&gt;</code></div></li><li><span class="ag-n">4</span><div class="ag-what"><h3>Pages that read without a browser</h3><small>plain HTML</small></div><div class="ag-text"><p>Every page is built ahead of time as plain HTML. The text is in the file itself, not loaded by scripts afterwards, so an agent that fetches a page gets its full text.</p></div></li><li><span class="ag-n">5</span><div class="ag-what"><h3>A map and an identity</h3><small>robots.txt · sitemap · schema.org</small></div><div class="ag-text"><p>robots.txt lets every crawler and agent read every page, and points to a sitemap that lists them all. The Home and About pages also describe me in schema.org format (name, role, city and LinkedIn), the vocabulary search engines and agents share.</p><a class="textlink" href="../sitemap.xml">Open sitemap.xml ↗</a></div></li></ol>
    </section>
-   <section class="ag ag-notes"><div><h3>One source.</h3><p>The data file holds the same 94 entries the <a href="../cases/ask/">AI search</a> on the Home reads, and an automated test fails if the two ever count differently. What the search can say about me, an agent can read.</p></div>
+   <section class="ag ag-notes"><div><h3>One source.</h3><p>The data file holds the same 96 entries the <a href="../cases/ask/">AI search</a> on the Home reads, and an automated test fails if the two ever count differently. What the search can say about me, an agent can read.</p></div>
     <div><h3>Not here yet.</h3><p>There is no API or MCP server an agent can call. The AI search is made for people in the browser, so an agent reads these files but cannot ask questions back.</p></div></section>
    <section class="ag"><div class="sectionhead"><h2>The file itself.</h2><button id="copy" class="copy">Copy JSON</button></div>
     <pre class="json" id="json">{
@@ -916,6 +916,45 @@
         &quot;safety&quot;
       ],
       &quot;url&quot;: &quot;https://joantoomas.github.io/cases/nimpo/#pingo&quot;
+    },
+    {
+      &quot;id&quot;: &quot;nimpo-growth-loop&quot;,
+      &quot;kind&quot;: &quot;Method&quot;,
+      &quot;case&quot;: &quot;nimpo&quot;,
+      &quot;caseName&quot;: &quot;Nimpo&quot;,
+      &quot;company&quot;: &quot;Independent&quot;,
+      &quot;title&quot;: &quot;A growth loop built on moments of pride&quot;,
+      &quot;text&quot;: &quot;Nimpo&#39;s growth loop puts each invite at a moment when a person is proud of something, because nobody invites a friend to an app: they show a win. Sharing a finished mission, sharing a milestone trophy and inviting from the friends ranking are live. Offering a streak with a friend at a 3-day streak is next. A witness who needs no app and a weekly card are ideas, not built. An invite counts only when the friend finishes their first mission. Loop strength is invites per person times the share of invited friends who finish mission 1; it multiplies retention, so it comes after the habit works. Nimpo is in closed beta: there are no results yet.&quot;,
+      &quot;tags&quot;: [
+        &quot;growth&quot;,
+        &quot;growth loop&quot;,
+        &quot;referral&quot;,
+        &quot;virality&quot;,
+        &quot;invites&quot;,
+        &quot;retention&quot;,
+        &quot;activation&quot;,
+        &quot;consumer&quot;
+      ],
+      &quot;url&quot;: &quot;https://joantoomas.github.io/cases/nimpo/#engagement&quot;
+    },
+    {
+      &quot;id&quot;: &quot;nimpo-app-map&quot;,
+      &quot;kind&quot;: &quot;Product&quot;,
+      &quot;case&quot;: &quot;nimpo&quot;,
+      &quot;caseName&quot;: &quot;Nimpo&quot;,
+      &quot;company&quot;: &quot;Independent&quot;,
+      &quot;title&quot;: &quot;90 screens in 8 zones, on a map rebuilt from the code&quot;,
+      &quot;text&quot;: &quot;Nimpo has 90 screens in 8 zones: creating the path (23 screens), the day to day (19), the end of a milestone (11), the end of a path (5), streak and coming back (7), friends (9), awards, profile and settings (11) and edge cases (5). A quarter of all screens come before the first mission. I keep one map with every screen and the ways to move between them; it is rebuilt from the code, so it stays true as the app changes.&quot;,
+      &quot;tags&quot;: [
+        &quot;product scope&quot;,
+        &quot;app&quot;,
+        &quot;screens&quot;,
+        &quot;information architecture&quot;,
+        &quot;UX&quot;,
+        &quot;mobile&quot;,
+        &quot;documentation&quot;
+      ],
+      &quot;url&quot;: &quot;https://joantoomas.github.io/cases/nimpo/#built&quot;
     },
     {
       &quot;id&quot;: &quot;evals-decision&quot;,
